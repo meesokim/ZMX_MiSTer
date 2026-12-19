@@ -1,0 +1,6 @@
+[submodule "Main_MiSTer"]
+	path = Main_MiSTer
+	url = https://github.com/meesokim/Main_MiSTer.git
+[submodule "MSX_MiSTer"]
+	path = MSX_MiSTer
+	url = https://github.com/meesokim/MSX_MiSTer.git

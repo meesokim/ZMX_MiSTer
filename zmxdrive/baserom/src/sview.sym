@@ -1,0 +1,288 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 1.
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+  8 .FIM4      0091B7 R   |     .__.$$$.=  002710 L   |     .__.ABS.=  000000 G
+    .__.CPU.=  000000 L   |     .__.H$L.=  000000 L   |   6 AK1        00908A R
+  6 AK2        00908E R   |   7 ASCII      0090C4 R   |   9 BACK       0093AE R
+  9 BAIXO      00934B R   |   9 CIMA       00932F R   |   8 COPY       0091A0 R
+  8 D0         009176 R   |   9 D1         009310 R   |   9 D2         009322 R
+  9 D3         009326 R   |   9 DIR        0092FB R   |   6 DOT        009036 R
+  7 E2         0090CD R   |   8 ENASS      0091BC R   |   7 END        0090AA R
+  7 END2       0090B9 R   |   8 ENL1       0091C2 R   |   8 ENL2       0091DC R
+  8 ENN1       0091E6 R   |   9 ESC        0092B4 R   |   9 ESQ        0092CD R
+  9 ESQ1       0092DF R   |   9 ESQ2       0092EE R   |   9 ESQ3       0092F2 R
+  8 INI        00916C R   |   9 INI2       009397 R   |   9 INI3       0093A1 R
+  9 INI4       0093AB R   |   5 INICIO     009006 R   |   9 INISLT     009389 R
+  8 L3         0091A6 R   |   6 LE         009028 R   |   8 LF1        009191 R
+  6 LI         00902B R   |   8 LI1        009187 R   |   9 LP1        009261 R
+  8 N1         00917B R   |   8 N2         009181 R   |   6 NDOT       009038 R
+  8 NORM       009165 R   |   6 NUM1       009050 R   |   6 NUM2       00905E R
+  7 NUM3       0090CA R   |   9 P          009383 R   |   7 P1         009117 R
+  7 P2         009121 R   |   7 P3         00912B R   |   4 PGII       008E19 R
+  7 PP         009130 R   |   9 PUS        00936C R   |   8 RCR        009229 R
+  8 RCRAM      009217 R   |   8 REL1       009202 R   |   8 RETSS      0091F9 R
+  9 S          009368 R   |   9 S1         009373 R   |   9 SLFC       009241 R
+  4 SLRAM      008DF5 R   |   4 SLT0       008E1B R   |   9 TECL       009268 R
+  6 TESTE      00907A R   |   9 U          00937D R   |   9 ZEROSS     0093B6 R
+  4 _LOOP      008E29 R   |   4 _LOOP1     008E41 R   |   5 _LOOP2     00900E R
+  5 _LOOP3     009017 R   |   A _adroffs   00C204 GR  |   A _adroffs   00C205 GR
+  A _block     00C206 GR  |   A _curpage   00C201 GR  |   A _curslot   00C202 GR
+  A _cursslo   00C203 GR  |   A _ramslot   00C207 GR  |   A _ramsslo   00C20C GR
+  A _slotcon   00C200 GR  |   A _subslot   00C208 GR  |   A _subslot   00C209 GR
+  A _subslot   00C20A GR  |   A _subslot   00C20B GR  |   9 main       009230 R
+  8 mudaslt    009145 R   |   3 salcxt     008D82 R   |   4 sview.10   008DE7 GR
+  4 sview.10   008DE9 GR  |   4 sview.10   008DEB GR  |   4 sview.10   008DEE GR
+  4 sview.10   008DEF GR  |   4 sview.10   008DF2 GR  |   4 sview.10   008DF3 GR
+  4 sview.10   008DF5 GR  |   4 sview.10   008DF8 GR  |   4 sview.10   008DFB GR
+  4 sview.11   008DFC GR  |   4 sview.11   008DFE GR  |   4 sview.11   008DFF GR
+  4 sview.11   008E00 GR  |   4 sview.11   008E03 GR  |   4 sview.11   008E05 GR
+  4 sview.11   008E07 GR  |   4 sview.11   008E09 GR  |   4 sview.11   008E0B GR
+  4 sview.11   008E0C GR  |   4 sview.12   008E0F GR  |   4 sview.12   008E11 GR
+  4 sview.12   008E14 GR  |   4 sview.12   008E17 GR  |   4 sview.12   008E19 GR
+  4 sview.12   008E1B GR  |   4 sview.12   008E1E GR  |   4 sview.12   008E1F GR
+  4 sview.12   008E20 GR  |   4 sview.12   008E21 GR  |   4 sview.13   008E22 GR
+  4 sview.13   008E24 GR  |   4 sview.13   008E26 GR  |   4 sview.13   008E29 GR
+  4 sview.13   008E2A GR  |   4 sview.13   008E2B GR  |   4 sview.13   008E2C GR
+  4 sview.13   008E2D GR  |   4 sview.13   008E2E GR  |   3 sview.14   008D57 GR
+  4 sview.14   008E2F GR  |   4 sview.14   008E31 GR  |   4 sview.14   008E33 GR
+  4 sview.14   008E34 GR  |   4 sview.14   008E36 GR  |   4 sview.14   008E37 GR
+  4 sview.14   008E38 GR  |   4 sview.14   008E3A GR  |   4 sview.14   008E3D GR
+  4 sview.14   008E40 GR  |   3 sview.15   008D59 GR  |   4 sview.15   008E41 GR
+  4 sview.15   008E42 GR  |   4 sview.15   008E44 GR  |   5 sview.15   009000 GR
+  5 sview.15   009003 GR  |   5 sview.15   009006 GR  |   5 sview.15   009007 GR
+  5 sview.15   009009 GR  |   3 sview.16   008D5C GR  |   5 sview.16   00900B GR
+  5 sview.16   00900C GR  |   5 sview.16   00900D GR  |   5 sview.16   00900E GR
+  5 sview.16   009011 GR  |   5 sview.16   009012 GR  |   5 sview.16   009014 GR
+  5 sview.16   009015 GR  |   5 sview.16   009017 GR  |   3 sview.17   008D5D GR
+  6 sview.17   009018 GR  |   6 sview.17   00901C GR  |   6 sview.17   00901F GR
+  6 sview.17   009022 GR  |   6 sview.17   009023 GR  |   6 sview.17   009025 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 2.
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+  6 sview.17   009028 GR  |   6 sview.17   009029 GR  |   3 sview.18   008D5F GR
+  6 sview.18   00902B GR  |   6 sview.18   00902C GR  |   6 sview.18   00902D GR
+  6 sview.18   00902F GR  |   6 sview.18   009032 GR  |   6 sview.18   009034 GR
+  6 sview.18   009036 GR  |   6 sview.18   009038 GR  |   6 sview.18   00903B GR
+  6 sview.18   00903C GR  |   3 sview.19   008D60 GR  |   6 sview.19   00903D GR
+  6 sview.19   00903E GR  |   6 sview.19   00903F GR  |   6 sview.19   009040 GR
+  6 sview.19   009042 GR  |   6 sview.19   009044 GR  |   6 sview.19   009046 GR
+  6 sview.19   009048 GR  |   6 sview.19   00904A GR  |   6 sview.19   00904C GR
+  3 sview.20   008D61 GR  |   6 sview.20   00904E GR  |   6 sview.20   009050 GR
+  6 sview.20   009052 GR  |   6 sview.20   009055 GR  |   6 sview.20   009056 GR
+  6 sview.20   009058 GR  |   6 sview.20   00905A GR  |   6 sview.20   00905C GR
+  6 sview.20   00905E GR  |   6 sview.20   009060 GR  |   3 sview.21   008D63 GR
+  6 sview.21   009061 GR  |   6 sview.21   009064 GR  |   6 sview.21   009065 GR
+  6 sview.21   009066 GR  |   6 sview.21   009067 GR  |   6 sview.21   009069 GR
+  6 sview.21   00906A GR  |   6 sview.21   00906D GR  |   6 sview.21   00906E GR
+  6 sview.21   00906F GR  |   3 sview.22   008D64 GR  |   6 sview.22   009070 GR
+  6 sview.22   009073 GR  |   6 sview.22   009074 GR  |   6 sview.22   009075 GR
+  6 sview.22   009076 GR  |   6 sview.22   009078 GR  |   6 sview.22   009079 GR
+  6 sview.22   00907A GR  |   6 sview.22   00907D GR  |   6 sview.22   00907E GR
+  3 sview.23   008D65 GR  |   6 sview.23   009080 GR  |   6 sview.23   009081 GR
+  6 sview.23   009082 GR  |   6 sview.23   009084 GR  |   6 sview.23   009085 GR
+  6 sview.23   009087 GR  |   6 sview.23   00908A GR  |   6 sview.23   00908B GR
+  6 sview.23   00908C GR  |   6 sview.23   00908D GR  |   3 sview.24   008D66 GR
+  6 sview.24   00908E GR  |   6 sview.24   009091 GR  |   6 sview.24   009093 GR
+  6 sview.24   009094 GR  |   6 sview.24   009096 GR  |   6 sview.24   009099 GR
+  7 sview.24   00909B GR  |   7 sview.24   00909E GR  |   3 sview.25   008D68 GR
+  7 sview.25   00909F GR  |   7 sview.25   0090A1 GR  |   7 sview.25   0090A2 GR
+  7 sview.25   0090A5 GR  |   7 sview.25   0090A8 GR  |   7 sview.25   0090AA GR
+  7 sview.25   0090AB GR  |   7 sview.25   0090AD GR  |   7 sview.25   0090AF GR
+  7 sview.25   0090B1 GR  |   3 sview.26   008D6A GR  |   7 sview.26   0090B3 GR
+  7 sview.26   0090B6 GR  |   7 sview.26   0090B9 GR  |   7 sview.26   0090BA GR
+  7 sview.26   0090BC GR  |   7 sview.26   0090BF GR  |   7 sview.26   0090C0 GR
+  7 sview.26   0090C3 GR  |   7 sview.26   0090C4 GR  |   7 sview.26   0090C6 GR
+  3 sview.27   008D6C GR  |   7 sview.27   0090C8 GR  |   7 sview.27   0090CA GR
+  7 sview.27   0090CC GR  |   7 sview.27   0090CD GR  |   7 sview.27   0090D1 GR
+  7 sview.27   0090D4 GR  |   7 sview.27   0090D5 GR  |   7 sview.27   0090D6 GR
+  7 sview.27   0090D7 GR  |   7 sview.27   0090DA GR  |   3 sview.28   008D6E GR
+  7 sview.28   0090DD GR  |   7 sview.28   0090E0 GR  |   7 sview.28   0090E1 GR
+  7 sview.28   0090E4 GR  |   7 sview.28   0090E5 GR  |   7 sview.28   0090E6 GR
+  7 sview.28   0090E9 GR  |   7 sview.28   0090EC GR  |   7 sview.28   0090EF GR
+  7 sview.28   0090F0 GR  |   3 sview.29   008D70 GR  |   7 sview.29   0090F3 GR
+  7 sview.29   0090F6 GR  |   7 sview.29   0090F7 GR  |   7 sview.29   0090F8 GR
+  7 sview.29   0090FB GR  |   7 sview.29   0090FE GR  |   7 sview.29   009101 GR
+  7 sview.29   009102 GR  |   7 sview.29   009103 GR  |   7 sview.29   009106 GR
+  3 sview.30   008D72 GR  |   7 sview.30   009109 GR  |   7 sview.30   00910C GR
+  7 sview.30   00910D GR  |   7 sview.30   00910E GR  |   7 sview.30   00910F GR
+  7 sview.30   009110 GR  |   7 sview.30   009112 GR  |   7 sview.30   009115 GR
+  7 sview.30   009117 GR  |   7 sview.30   009119 GR  |   3 sview.31   008D73 GR
+  7 sview.31   00911A GR  |   7 sview.31   00911C GR  |   7 sview.31   00911F GR
+  7 sview.31   009121 GR  |   7 sview.31   009123 GR  |   7 sview.31   009124 GR
+  7 sview.31   009126 GR  |   7 sview.31   009129 GR  |   7 sview.31   00912B GR
+  7 sview.31   00912D GR  |   3 sview.32   008D75 GR  |   7 sview.32   009130 GR
+  7 sview.32   009133 GR  |   7 sview.32   009136 GR  |   7 sview.32   009137 GR
+  7 sview.32   00913A GR  |   7 sview.32   00913D GR  |   7 sview.32   009140 GR
+  7 sview.32   009141 GR  |   7 sview.32   009144 GR  |   3 sview.33   008D76 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 3.
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+  8 sview.33   009145 GR  |   8 sview.33   009148 GR  |   8 sview.33   00914B GR
+  8 sview.33   00914C GR  |   8 sview.33   00914F GR  |   8 sview.33   009150 GR
+  8 sview.33   009153 GR  |   8 sview.33   009154 GR  |   3 sview.34   008D77 GR
+  8 sview.34   009157 GR  |   8 sview.34   009159 GR  |   8 sview.34   00915C GR
+  8 sview.34   00915D GR  |   8 sview.34   009160 GR  |   8 sview.34   009163 GR
+  8 sview.34   009164 GR  |   8 sview.34   009165 GR  |   8 sview.34   009168 GR
+  8 sview.34   009169 GR  |   3 sview.35   008D78 GR  |   8 sview.35   00916C GR
+  8 sview.35   00916F GR  |   8 sview.35   009170 GR  |   8 sview.35   009171 GR
+  8 sview.35   009173 GR  |   8 sview.35   009174 GR  |   8 sview.35   009176 GR
+  8 sview.35   009179 GR  |   8 sview.35   00917B GR  |   8 sview.35   00917C GR
+  3 sview.36   008D7B GR  |   8 sview.36   00917D GR  |   8 sview.36   00917F GR
+  8 sview.36   009181 GR  |   8 sview.36   009184 GR  |   8 sview.36   009185 GR
+  8 sview.36   009187 GR  |   8 sview.36   009189 GR  |   8 sview.36   00918B GR
+  8 sview.36   00918D GR  |   8 sview.36   00918F GR  |   3 sview.37   008D7D GR
+  8 sview.37   009191 GR  |   8 sview.37   009192 GR  |   8 sview.37   009193 GR
+  8 sview.37   009195 GR  |   8 sview.37   009196 GR  |   8 sview.37   009197 GR
+  8 sview.37   009199 GR  |   8 sview.37   00919B GR  |   8 sview.37   00919C GR
+  8 sview.37   00919E GR  |   3 sview.38   008D7E GR  |   8 sview.38   0091A0 GR
+  8 sview.38   0091A3 GR  |   8 sview.38   0091A6 GR  |   8 sview.38   0091A7 GR
+  8 sview.38   0091A8 GR  |   8 sview.38   0091A9 GR  |   8 sview.38   0091AA GR
+  8 sview.38   0091AB GR  |   8 sview.38   0091AC GR  |   8 sview.38   0091AE GR
+  3 sview.39   008D80 GR  |   8 sview.39   0091AF GR  |   8 sview.39   0091B1 GR
+  8 sview.39   0091B4 GR  |   8 sview.39   0091B5 GR  |   8 sview.39   0091B7 GR
+  8 sview.39   0091BA GR  |   8 sview.39   0091BB GR  |   8 sview.39   0091BC GR
+  8 sview.39   0091BF GR  |   8 sview.39   0091C0 GR  |   3 sview.40   008D81 GR
+  8 sview.40   0091C2 GR  |   8 sview.40   0091C4 GR  |   8 sview.40   0091C6 GR
+  8 sview.40   0091C8 GR  |   8 sview.40   0091CA GR  |   8 sview.40   0091CB GR
+  8 sview.40   0091CC GR  |   8 sview.40   0091CE GR  |   8 sview.40   0091D1 GR
+  8 sview.40   0091D2 GR  |   8 sview.41   0091D5 GR  |   8 sview.41   0091D6 GR
+  8 sview.41   0091D7 GR  |   8 sview.41   0091D8 GR  |   8 sview.41   0091DA GR
+  8 sview.41   0091DC GR  |   8 sview.41   0091DE GR  |   8 sview.41   0091E0 GR
+  8 sview.41   0091E2 GR  |   8 sview.41   0091E4 GR  |   3 sview.42   008D82 GR
+  8 sview.42   0091E6 GR  |   8 sview.42   0091E7 GR  |   8 sview.42   0091E8 GR
+  8 sview.42   0091EB GR  |   8 sview.42   0091EC GR  |   8 sview.42   0091ED GR
+  8 sview.42   0091EE GR  |   8 sview.42   0091EF GR  |   8 sview.42   0091F0 GR
+  8 sview.42   0091F3 GR  |   3 sview.43   008D84 GR  |   8 sview.43   0091F4 GR
+  8 sview.43   0091F6 GR  |   8 sview.43   0091F9 GR  |   8 sview.43   0091FB GR
+  8 sview.43   0091FC GR  |   8 sview.43   0091FF GR  |   8 sview.43   009200 GR
+  8 sview.43   009202 GR  |   8 sview.43   009204 GR  |   8 sview.43   009206 GR
+  3 sview.44   008D87 GR  |   8 sview.44   009208 GR  |   8 sview.44   00920A GR
+  8 sview.44   00920B GR  |   8 sview.44   00920C GR  |   8 sview.44   00920E GR
+  8 sview.44   00920F GR  |   8 sview.44   009212 GR  |   8 sview.44   009213 GR
+  8 sview.44   009214 GR  |   8 sview.44   009216 GR  |   3 sview.45   008D88 GR
+  8 sview.45   009217 GR  |   8 sview.45   00921A GR  |   8 sview.45   00921C GR
+  8 sview.45   00921D GR  |   8 sview.45   00921E GR  |   8 sview.45   009221 GR
+  8 sview.45   009222 GR  |   8 sview.45   009225 GR  |   8 sview.45   009226 GR
+  8 sview.45   009229 GR  |   3 sview.46   008D8A GR  |   8 sview.46   00922C GR
+  8 sview.46   00922F GR  |   9 sview.46   009230 GR  |   9 sview.46   009233 GR
+  9 sview.46   009236 GR  |   9 sview.46   009238 GR  |   9 sview.46   009239 GR
+  3 sview.47   008D8B GR  |   9 sview.47   00923C GR  |   9 sview.47   00923F GR
+  9 sview.47   009241 GR  |   9 sview.47   009242 GR  |   9 sview.47   009243 GR
+  9 sview.47   009244 GR  |   9 sview.47   009245 GR  |   9 sview.47   009247 GR
+  9 sview.47   00924A GR  |   9 sview.47   00924D GR  |   3 sview.48   008D8C GR
+  9 sview.48   00924F GR  |   9 sview.48   009250 GR  |   9 sview.48   009252 GR
+  9 sview.48   009253 GR  |   9 sview.48   009255 GR  |   9 sview.48   009257 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 4.
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+  9 sview.48   009258 GR  |   9 sview.48   00925A GR  |   9 sview.48   00925D GR
+  9 sview.48   00925E GR  |   3 sview.49   008D8E GR  |   9 sview.49   00925F GR
+  9 sview.49   009261 GR  |   9 sview.49   009262 GR  |   9 sview.49   009263 GR
+  9 sview.49   009265 GR  |   9 sview.49   009268 GR  |   9 sview.49   00926B GR
+  9 sview.49   00926E GR  |   9 sview.49   009271 GR  |   9 sview.49   009272 GR
+  3 sview.50   008D8F GR  |   9 sview.50   009274 GR  |   9 sview.50   009275 GR
+  9 sview.50   009277 GR  |   9 sview.50   009279 GR  |   9 sview.50   00927A GR
+  9 sview.50   00927C GR  |   9 sview.50   00927E GR  |   9 sview.50   00927F GR
+  9 sview.50   009281 GR  |   9 sview.50   009283 GR  |   3 sview.51   008D90 GR
+  9 sview.51   009284 GR  |   9 sview.51   009287 GR  |   9 sview.51   009289 GR
+  9 sview.51   00928A GR  |   9 sview.51   00928D GR  |   9 sview.51   00928F GR
+  9 sview.51   009290 GR  |   9 sview.51   009293 GR  |   9 sview.51   009295 GR
+  9 sview.51   009296 GR  |   3 sview.52   008D91 GR  |   9 sview.52   009299 GR
+  9 sview.52   00929B GR  |   9 sview.52   00929C GR  |   9 sview.52   00929F GR
+  9 sview.52   0092A1 GR  |   9 sview.52   0092A2 GR  |   9 sview.52   0092A5 GR
+  9 sview.52   0092A7 GR  |   9 sview.52   0092A8 GR  |   9 sview.52   0092AB GR
+  3 sview.53   008D93 GR  |   9 sview.53   0092AD GR  |   9 sview.53   0092AE GR
+  9 sview.53   0092B1 GR  |   9 sview.53   0092B4 GR  |   9 sview.53   0092B7 GR
+  9 sview.53   0092B8 GR  |   9 sview.53   0092B9 GR  |   9 sview.53   0092BB GR
+  9 sview.53   0092BC GR  |   9 sview.53   0092BE GR  |   3 sview.54   008D95 GR
+  9 sview.54   0092C1 GR  |   9 sview.54   0092C2 GR  |   9 sview.54   0092C5 GR
+  9 sview.54   0092C8 GR  |   9 sview.54   0092C9 GR  |   9 sview.54   0092CC GR
+  9 sview.54   0092CD GR  |   9 sview.54   0092D0 GR  |   9 sview.54   0092D1 GR
+  9 sview.54   0092D3 GR  |   3 sview.55   008D97 GR  |   9 sview.55   0092D4 GR
+  9 sview.55   0092D6 GR  |   9 sview.55   0092D7 GR  |   9 sview.55   0092DA GR
+  9 sview.55   0092DD GR  |   9 sview.55   0092DF GR  |   9 sview.55   0092E0 GR
+  9 sview.55   0092E4 GR  |   9 sview.55   0092E6 GR  |   9 sview.55   0092E8 GR
+  3 sview.56   008D99 GR  |   9 sview.56   0092EA GR  |   9 sview.56   0092EB GR
+  9 sview.56   0092EC GR  |   9 sview.56   0092EE GR  |   9 sview.56   0092F1 GR
+  9 sview.56   0092F2 GR  |   9 sview.56   0092F5 GR  |   9 sview.56   0092F8 GR
+  9 sview.56   0092FB GR  |   9 sview.56   0092FE GR  |   3 sview.57   008D9B GR
+  9 sview.57   0092FF GR  |   9 sview.57   009301 GR  |   9 sview.57   009302 GR
+  9 sview.57   009304 GR  |   9 sview.57   009305 GR  |   9 sview.57   009308 GR
+  9 sview.57   00930A GR  |   9 sview.57   00930B GR  |   9 sview.57   00930E GR
+  9 sview.57   009310 GR  |   3 sview.58   008D9D GR  |   9 sview.58   009311 GR
+  9 sview.58   009315 GR  |   9 sview.58   009317 GR  |   9 sview.58   009319 GR
+  9 sview.58   00931B GR  |   9 sview.58   00931C GR  |   9 sview.58   00931E GR
+  9 sview.58   00931F GR  |   9 sview.58   009320 GR  |   9 sview.58   009322 GR
+  3 sview.59   008D9E GR  |   9 sview.59   009325 GR  |   9 sview.59   009326 GR
+  9 sview.59   009329 GR  |   9 sview.59   00932C GR  |   9 sview.59   00932F GR
+  9 sview.59   009332 GR  |   9 sview.59   009333 GR  |   9 sview.59   009334 GR
+  9 sview.59   009335 GR  |   9 sview.59   009338 GR  |   3 sview.60   008DA0 GR
+  9 sview.60   009339 GR  |   9 sview.60   00933A GR  |   9 sview.60   00933E GR
+  9 sview.60   009341 GR  |   9 sview.60   009342 GR  |   9 sview.60   009345 GR
+  9 sview.60   009348 GR  |   9 sview.60   00934B GR  |   9 sview.60   00934E GR
+  9 sview.60   00934F GR  |   3 sview.61   008DA3 GR  |   9 sview.61   009351 GR
+  9 sview.61   009352 GR  |   9 sview.61   009355 GR  |   9 sview.61   009356 GR
+  9 sview.61   009357 GR  |   9 sview.61   00935B GR  |   9 sview.61   00935E GR
+  9 sview.61   00935F GR  |   9 sview.61   009362 GR  |   9 sview.61   009365 GR
+  3 sview.62   008DA4 GR  |   9 sview.62   009368 GR  |   9 sview.62   00936B GR
+  9 sview.62   00936C GR  |   9 sview.62   00936D GR  |   9 sview.62   00936F GR
+  9 sview.62   009370 GR  |   9 sview.62   009372 GR  |   9 sview.62   009373 GR
+  9 sview.62   009374 GR  |   9 sview.62   009377 GR  |   3 sview.63   008DA5 GR
+  9 sview.63   00937A GR  |   9 sview.63   00937D GR  |   9 sview.63   009380 GR
+  9 sview.63   009381 GR  |   9 sview.63   009383 GR  |   9 sview.63   009386 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 5.
+Hexadecimal [24-Bits]
+
+Symbol Table
+
+  9 sview.63   009387 GR  |   9 sview.63   009389 GR  |   9 sview.63   00938C GR
+  9 sview.63   00938D GR  |   3 sview.64   008DA7 GR  |   9 sview.64   009390 GR
+  9 sview.64   009391 GR  |   9 sview.64   009392 GR  |   9 sview.64   009394 GR
+  9 sview.64   009395 GR  |   9 sview.64   009397 GR  |   9 sview.64   009399 GR
+  9 sview.64   00939A GR  |   9 sview.64   00939C GR  |   9 sview.64   00939E GR
+  3 sview.65   008DA8 GR  |   9 sview.65   00939F GR  |   9 sview.65   0093A1 GR
+  9 sview.65   0093A3 GR  |   9 sview.65   0093A4 GR  |   9 sview.65   0093A6 GR
+  9 sview.65   0093A8 GR  |   9 sview.65   0093A9 GR  |   9 sview.65   0093AB GR
+  9 sview.65   0093AD GR  |   9 sview.65   0093AE GR  |   3 sview.66   008DAA GR
+  9 sview.66   0093AF GR  |   9 sview.66   0093B0 GR  |   9 sview.66   0093B1 GR
+  9 sview.66   0093B4 GR  |   9 sview.66   0093B5 GR  |   9 sview.66   0093B6 GR
+  9 sview.66   0093B7 GR  |   9 sview.66   0093B9 GR  |   9 sview.66   0093BA GR
+  9 sview.66   0093BD GR  |   3 sview.67   008DAC GR  |   9 sview.67   0093BE GR
+  9 sview.67   0093C0 GR  |   9 sview.67   0093C1 GR  |   9 sview.67   0093C2 GR
+  9 sview.67   0093C3 GR  |   9 sview.67   0093C5 GR  |   9 sview.67   0093C6 GR
+  3 sview.68   008DAD GR  |   3 sview.69   008DAF GR  |   3 sview.70   008DB1 GR
+  3 sview.71   008DB3 GR  |   3 sview.72   008DB5 GR  |   3 sview.73   008DB8 GR
+  3 sview.74   008DBB GR  |   3 sview.75   008DBD GR  |   3 sview.76   008DBE GR
+  3 sview.77   008DBF GR  |   3 sview.78   008DC1 GR  |   3 sview.79   008DC3 GR
+  3 sview.80   008DC5 GR  |   3 sview.81   008DC7 GR  |   3 sview.82   008DC8 GR
+  3 sview.83   008DC9 GR  |   3 sview.84   008DCC GR  |   3 sview.85   008DCF GR
+  3 sview.86   008DD0 GR  |   4 sview.89   008DD1 GR  |   4 sview.90   008DD5 GR
+  4 sview.91   008DD8 GR  |   4 sview.92   008DD9 GR  |   4 sview.93   008DDC GR
+  4 sview.94   008DDD GR  |   4 sview.95   008DDE GR  |   4 sview.96   008DDF GR
+  4 sview.97   008DE1 GR  |   4 sview.98   008DE3 GR  |   4 sview.99   008DE5 GR
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 6.
+Hexadecimal [24-Bits]
+
+Area Table
+
+   0 _CODE      size      0   flags    0
+   1 _HEADER    size      0   flags    8
+   2 _HEADER0   size     10   flags    8
+   3 _HEADER1   size     7A   flags    8
+   4 _HEADER2   size     74   flags    8
+   5 _HEADER3   size     18   flags    8
+   6 _HEADER4   size     83   flags    8
+   7 _HEADER5   size     AA   flags    8
+   8 _HEADER6   size     EB   flags    8
+   9 _HEADER7   size    197   flags    8
+   A _HEADER8   size      D   flags    8
+

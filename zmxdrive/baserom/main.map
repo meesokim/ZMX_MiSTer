@@ -1,0 +1,588 @@
+ASxxxx Linker V03.00 + NoICE + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           
+     00000000  l__BSS                          
+     00000000  l__CABS                         
+     00000000  l__DABS                         
+     00000000  l__GSINIT                       
+     00000000  l__HEADER                       
+     00000000  l__HOME                         
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000000  s__HEADER                       
+     00000000  s__HEADER0                      
+     00000001  l__GSFINAL                      
+     0000000B  l__INITIALIZED                  
+     0000000B  l__INITIALIZER                  
+     0000001E  l__DATA                         
+     00000021  l__HEADER0                      
+     000011A5  l__CODE                         
+     00004020  s__CODE                         
+     000051C5  s__GSFINAL                      
+     000051C5  s__GSINIT                       
+     0000C000  s__DATA                         
+     0000C01E  s__BSS                          
+     0000C01E  s__INITIALIZED                  
+     0000C029  s__HOME                         
+     0000C029  s__INITIALIZER                  
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004020  _pusha8_start                      
+     00004020  crt0msx.32k.4000.44                
+     00004022  crt0msx.32k.4000.45                
+     00004023  crt0msx.32k.4000.46                
+     00004025  crt0msx.32k.4000.47                
+     00004028  crt0msx.32k.4000.48                
+     00004029  _pusha8_end                        
+     00004029  _putchar                           
+     00004029  _putchar_start                     
+     00004029  crt0msx.32k.4000.56                
+     0000402B  crt0msx.32k.4000.57                
+     0000402F  crt0msx.32k.4000.58                
+     00004031  crt0msx.32k.4000.60                
+     00004034  crt0msx.32k.4000.68                
+     00004037  crt0msx.32k.4000.69                
+     00004039  crt0msx.32k.4000.70                
+     0000403A  _getchar                           
+     0000403A  _getchar_start                     
+     0000403A  _putchar_end                       
+     0000403A  crt0msx.32k.4000.81                
+     0000403D  crt0msx.32k.4000.82                
+     0000403F  crt0msx.32k.4000.83                
+     00004042  crt0msx.32k.4000.84                
+     00004044  crt0msx.32k.4000.85                
+     00004045  crt0msx.32k.4000.86                
+     00004046  __initrleblock                     
+     00004046  _getchar_end                       
+     00004046  crt0msx.32k.4000.101               
+     00004047  crt0msx.32k.4000.102               
+     00004048  crt0msx.32k.4000.104               
+     00004049  crt0msx.32k.4000.107               
+     0000404A  crt0msx.32k.4000.108               
+     0000404B  crt0msx.32k.4000.110               
+     0000404D  crt0msx.32k.4000.111               
+     00004050  crt0msx.32k.4000.113               
+     00004051  crt0msx.32k.4000.114               
+     00004052  crt0msx.32k.4000.116               
+     00004053  crt0msx.32k.4000.117               
+     00004054  crt0msx.32k.4000.118               
+     00004055  crt0msx.32k.4000.119               
+     00004058  crt0msx.32k.4000.120               
+     0000405B  crt0msx.32k.4000.123               
+     0000405C  crt0msx.32k.4000.124               
+     0000405D  crt0msx.32k.4000.125               
+     00004060  crt0msx.32k.4000.128               
+     00004061  crt0msx.32k.4000.129               
+     00004062  crt0msx.32k.4000.130               
+     00004063  crt0msx.32k.4000.131               
+     00004064  crt0msx.32k.4000.132               
+     00004065  crt0msx.32k.4000.133               
+ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004068  crt0msx.32k.4000.134               
+     0000406B  crt0msx.32k.4000.137               
+     0000406C  crt0msx.32k.4000.138               
+     0000406D  crt0msx.32k.4000.155               
+     0000406D  find_rom_page_2                    
+     00004070  crt0msx.32k.4000.156               
+     00004071  crt0msx.32k.4000.157               
+     00004072  crt0msx.32k.4000.158               
+     00004073  crt0msx.32k.4000.159               
+     00004074  crt0msx.32k.4000.160               
+     00004075  crt0msx.32k.4000.161               
+     00004077  crt0msx.32k.4000.163               
+     00004078  crt0msx.32k.4000.164               
+     00004079  crt0msx.32k.4000.166               
+     0000407A  crt0msx.32k.4000.168               
+     0000407D  crt0msx.32k.4000.169               
+     0000407E  crt0msx.32k.4000.170               
+     0000407F  crt0msx.32k.4000.171               
+     00004081  crt0msx.32k.4000.173               
+     00004082  crt0msx.32k.4000.174               
+     00004085  crt0msx.32k.4000.175               
+     00004086  crt0msx.32k.4000.176               
+     00004087  crt0msx.32k.4000.177               
+     00004088  crt0msx.32k.4000.178               
+     0000408A  crt0msx.32k.4000.179               
+     0000408B  crt0msx.32k.4000.180               
+     0000408C  crt0msx.32k.4000.181               
+     0000408D  crt0msx.32k.4000.182               
+     0000408E  crt0msx.32k.4000.183               
+     0000408F  crt0msx.32k.4000.184               
+     00004090  crt0msx.32k.4000.185               
+     00004091  crt0msx.32k.4000.187               
+     00004093  crt0msx.32k.4000.188               
+     00004094  crt0msx.32k.4000.189               
+     00004096  crt0msx.32k.4000.191               
+     00004099  crt0msx.32k.4000.192               
+     0000409A  crt0msx.32k.4000.193               
+     0000409B  _WaitForKey                        
+     0000409B  crt0msx.32k.4000.197               
+     0000409E  crt0msx.32k.4000.198               
+     0000409F  crt0msx.32k.4000.199               
+     000040A1  crt0msx.32k.4000.200               
+     000040A2  crt0msx.32k.4000.204               
+     000040A7  crt0msx.32k.4000.208               
+     000040A8  _ClearKeyBuffer                    
+     000040A8  crt0msx.32k.4000.212               
+     000040A9  crt0msx.32k.4000.213               
+     000040AE  crt0msx.32k.4000.217               
+     000040AF  crt0msx.32k.4000.218               
+     000040B0  crt0msx.32k.4000.219               
+     000040B1  _screen                            
+ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000040B1  vdp_tms9918.48                     
+     000040B3  vdp_tms9918.49                     
+     000040B7  vdp_tms9918.50                     
+     000040B9  vdp_tms9918.52                     
+     000040BC  vdp_tms9918.53                     
+     000040BD  vdp_tms9918.54                     
+     000040BF  vdp_tms9918.57                     
+     000040C1  vdp_tms9918.58                     
+     000040C4  vdp_tms9918.60                     
+     000040C5  vdp_tms9918.63                     
+     000040C9  vdp_tms9918.64                     
+     000040CD  vdp_tms9918.65                     
+     000040D0  vdp_tms9918.66                     
+     000040D1  vdp_tms9918.68                     
+     000040D3  vdp_tms9918.69                     
+     000040D4  _locate                            
+     000040D4  vdp_tms9918.78                     
+     000040D6  vdp_tms9918.79                     
+     000040DA  vdp_tms9918.80                     
+     000040DC  vdp_tms9918.82                     
+     000040DF  vdp_tms9918.83                     
+     000040E0  vdp_tms9918.84                     
+     000040E1  vdp_tms9918.85                     
+     000040E4  vdp_tms9918.86                     
+     000040E5  vdp_tms9918.87                     
+     000040E6  vdp_tms9918.89                     
+     000040EA  vdp_tms9918.90                     
+     000040EE  vdp_tms9918.91                     
+     000040F1  vdp_tms9918.92                     
+     000040F2  vdp_tms9918.94                     
+     000040F4  vdp_tms9918.95                     
+     000040F5  _color                             
+     000040F5  vdp_tms9918.112                    
+     000040F7  vdp_tms9918.113                    
+     000040FB  vdp_tms9918.114                    
+     000040FD  vdp_tms9918.116                    
+     00004100  vdp_tms9918.117                    
+     00004103  vdp_tms9918.119                    
+     00004106  vdp_tms9918.120                    
+     00004109  vdp_tms9918.121                    
+     0000410A  vdp_tms9918.123                    
+     0000410D  vdp_tms9918.124                    
+     00004110  vdp_tms9918.126                    
+     00004112  vdp_tms9918.127                    
+     00004114  vdp_tms9918.128                    
+     00004116  vdp_tms9918.129                    
+     00004118  vdp_tms9918.130                    
+     00004119  vdp_tms9918.132                    
+     0000411B  vdp_tms9918.133                    
+     0000411C  vdp_tms9918.134                    
+     0000411F  vdp_tms9918.136                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004121  vdp_tms9918.137                    
+     00004122  _vpoke                             
+     00004122  vdp_tms9918.150                    
+     00004124  vdp_tms9918.151                    
+     00004128  vdp_tms9918.152                    
+     0000412A  vdp_tms9918.154                    
+     0000412D  vdp_tms9918.155                    
+     00004130  vdp_tms9918.157                    
+     00004133  vdp_tms9918.159                    
+     00004136  vdp_tms9918.161                    
+     00004138  vdp_tms9918.162                    
+     00004139  _vpeek                             
+     00004139  vdp_tms9918.175                    
+     0000413B  vdp_tms9918.176                    
+     0000413F  vdp_tms9918.177                    
+     00004141  vdp_tms9918.179                    
+     00004144  vdp_tms9918.180                    
+     00004147  vdp_tms9918.182                    
+     0000414A  vdp_tms9918.184                    
+     0000414B  vdp_tms9918.186                    
+     0000414D  vdp_tms9918.187                    
+     0000414E  _fillVRAM                          
+     0000414E  vdp_tms9918.201                    
+     00004150  vdp_tms9918.202                    
+     00004154  vdp_tms9918.203                    
+     00004156  vdp_tms9918.205                    
+     00004159  vdp_tms9918.206                    
+     0000415C  vdp_tms9918.208                    
+     0000415F  vdp_tms9918.209                    
+     00004162  vdp_tms9918.211                    
+     00004165  vdp_tms9918.213                    
+     00004168  vdp_tms9918.215                    
+     0000416A  vdp_tms9918.216                    
+     0000416B  _copyToVRAM                        
+     0000416B  vdp_tms9918.231                    
+     0000416D  vdp_tms9918.232                    
+     00004171  vdp_tms9918.233                    
+     00004173  vdp_tms9918.235                    
+     00004176  vdp_tms9918.236                    
+     00004179  vdp_tms9918.238                    
+     0000417C  vdp_tms9918.239                    
+     0000417F  vdp_tms9918.241                    
+     00004182  vdp_tms9918.242                    
+     00004185  vdp_tms9918.244                    
+     00004188  vdp_tms9918.246                    
+     0000418A  vdp_tms9918.247                    
+     0000418B  _copyFromVRAM                      
+     0000418B  vdp_tms9918.262                    
+     0000418D  vdp_tms9918.263                    
+     00004191  vdp_tms9918.264                    
+     00004193  vdp_tms9918.266                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004196  vdp_tms9918.267                    
+     00004199  vdp_tms9918.269                    
+     0000419C  vdp_tms9918.270                    
+     0000419F  vdp_tms9918.272                    
+     000041A2  vdp_tms9918.273                    
+     000041A5  vdp_tms9918.275                    
+     000041A8  vdp_tms9918.277                    
+     000041AA  vdp_tms9918.279                    
+     000041AB  _setVDP                            
+     000041AB  vdp_tms9918.292                    
+     000041AD  vdp_tms9918.293                    
+     000041B1  vdp_tms9918.294                    
+     000041B3  vdp_tms9918.296                    
+     000041B6  vdp_tms9918.297                    
+     000041B9  vdp_tms9918.299                    
+     000041BC  vdp_tms9918.301                    
+     000041BE  vdp_tms9918.302                    
+     000041BF  WRTVDP                             
+     000041BF  vdp_tms9918.314                    
+     000041C2  vdp_tms9918.315                    
+     000041C3  vdp_tms9918.316                    
+     000041C5  vdp_tms9918.317                    
+     000041C6  vdp_tms9918.318                    
+     000041C7  vdp_tms9918.320                    
+     000041C8  vdp_tms9918.321                    
+     000041C9  vdp_tms9918.322                    
+     000041CB  vdp_tms9918.323                    
+     000041CC  vdp_tms9918.324                    
+     000041CE  vdp_tms9918.325                    
+     000041D0  vdp_tms9918.326                    
+     000041D1  vdp_tms9918.327                    
+     000041D2  WRTVRM                             
+     000041D2  vdp_tms9918.339                    
+     000041D3  vdp_tms9918.341                    
+     000041D6  vdp_tms9918.346                    
+     000041D7  vdp_tms9918.347                    
+     000041D9  vdp_tms9918.349                    
+     000041DA  vdp_tms9918.353                    
+     000041DB  vdp_tms9918.354                    
+     000041DE  vdp_tms9918.355                    
+     000041DF  vdp_tms9918.356                    
+     000041E1  vdp_tms9918.358                    
+     000041E2  vdp_tms9918.359                    
+     000041E4  vdp_tms9918.360                    
+     000041E6  vdp_tms9918.361                    
+     000041E8  vdp_tms9918.362                    
+     000041EA  vdp_tms9918.363                    
+     000041EC  vdp_tms9918.364                    
+     000041EE  vdp_tms9918.365                    
+     000041F0  vdp_tms9918.366                    
+     000041F2  vdp_tms9918.367                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000041F4  vdp_tms9918.368                    
+     000041F6  vdp_tms9918.370                    
+     000041F7  vdp_tms9918.371                    
+     000041F9  vdp_tms9918.372                    
+     000041FA  vdp_tms9918.373                    
+     000041FC  vdp_tms9918.374                    
+     000041FE  vdp_tms9918.375                    
+     00004200  vdp_tms9918.376                    
+     00004201  vdp_tms9918.378                    
+     00004202  RDVRM                              
+     00004202  vdp_tms9918.389                    
+     00004205  vdp_tms9918.393                    
+     00004207  vdp_tms9918.395                    
+     00004208  vdp_tms9918.399                    
+     00004209  vdp_tms9918.400                    
+     0000420C  vdp_tms9918.401                    
+     0000420D  vdp_tms9918.402                    
+     0000420F  vdp_tms9918.404                    
+     00004210  vdp_tms9918.405                    
+     00004212  vdp_tms9918.406                    
+     00004214  vdp_tms9918.407                    
+     00004216  vdp_tms9918.408                    
+     00004218  vdp_tms9918.409                    
+     0000421A  vdp_tms9918.410                    
+     0000421C  vdp_tms9918.411                    
+     0000421E  vdp_tms9918.412                    
+     00004220  vdp_tms9918.413                    
+     00004222  vdp_tms9918.414                    
+     00004224  vdp_tms9918.416                    
+     00004225  vdp_tms9918.417                    
+     00004227  vdp_tms9918.418                    
+     00004228  vdp_tms9918.419                    
+     0000422A  vdp_tms9918.420                    
+     0000422C  vdp_tms9918.421                    
+     0000422D  vdp_tms9918.423                    
+     0000422E  FILVRM                             
+     0000422E  vdp_tms9918.436                    
+     0000422F  vdp_tms9918.437                    
+     00004231  vdp_tms9918.439                    
+     00004234  vdp_tms9918.442                    
+     00004236  vdp_tms9918.444                    
+     00004237  vdp_tms9918.445                    
+     00004238  vdp_tms9918.446                    
+     00004239  vdp_tms9918.447                    
+     0000423B  vdp_tms9918.449                    
+     0000423C  LDIRVM                             
+     0000423C  vdp_tms9918.463                    
+     0000423D  vdp_tms9918.465                    
+     00004240  vdp_tms9918.467                    
+     00004241  vdp_tms9918.469                    
+     00004242  vdp_tms9918.470                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004243  vdp_tms9918.471                    
+     00004244  vdp_tms9918.473                    
+     00004245  vdp_tms9918.474                    
+     00004246  vdp_tms9918.476                    
+     00004248  vdp_tms9918.478                    
+     00004249  vdp_tms9918.479                    
+     0000424A  vdp_tms9918.480                    
+     0000424C  vdp_tms9918.482                    
+     0000424E  vdp_tms9918.484                    
+     00004250  vdp_tms9918.485                    
+     00004251  vdp_tms9918.486                    
+     00004253  vdp_tms9918.489                    
+     00004254  vdp_tms9918.490                    
+     00004255  vdp_tms9918.491                    
+     00004256  vdp_tms9918.492                    
+     00004257  vdp_tms9918.493                    
+     00004259  vdp_tms9918.495                    
+     0000425A  LDIRMV                             
+     0000425A  vdp_tms9918.508                    
+     0000425D  vdp_tms9918.512                    
+     0000425E  vdp_tms9918.514                    
+     0000425F  vdp_tms9918.515                    
+     00004260  vdp_tms9918.517                    
+     00004262  vdp_tms9918.520                    
+     00004264  vdp_tms9918.522                    
+     00004265  vdp_tms9918.523                    
+     00004266  vdp_tms9918.524                    
+     00004267  vdp_tms9918.525                    
+     00004269  vdp_tms9918.527                    
+     0000426A  _copyPalette30                     
+     0000426A  vdp_tms9918.538                    
+     0000426C  vdp_tms9918.539                    
+     00004270  vdp_tms9918.540                    
+     00004272  vdp_tms9918.542                    
+     00004275  vdp_tms9918.543                    
+     00004278  vdp_tms9918.544                    
+     0000427A  vdp_tms9918.547                    
+     0000427B  vdp_tms9918.548                    
+     0000427D  vdp_tms9918.549                    
+     0000427E  vdp_tms9918.550                    
+     00004280  vdp_tms9918.552                    
+     00004282  vdp_tms9918.553                    
+     00004283  _sprite_off                        
+     00004283  vdp_tms9918.556                    
+     00004284  vdp_tms9918.557                    
+     00004285  vdp_tms9918.558                    
+     00004287  vdp_tms9918.559                    
+     00004289  vdp_tms9918.560                    
+     0000428B  vdp_tms9918.562                    
+     0000428D  vdp_tms9918.563                    
+     0000428F  vdp_tms9918.564                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004020    000011A5 =        4517. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004291  vdp_tms9918.565                    
+     00004293  vdp_tms9918.568                    
+     00004295  vdp_tms9918.569                    
+     00004297  vdp_tms9918.570                    
+     00004298  vdp_tms9918.571                    
+     00004299  _run1                              pipack
+     000042DD  _easyrun                           pipack
+     00004308  _checkkey2                         pipack
+     00004319  _copyvram                          pipack
+     0000432E  _initscreen                        pipack
+     000043E4  _main                              pipack
+     000043EA  _wait_vblank_once                  pipack
+     00004405  _flip_display_page                 pipack
+     00004443  _palette_changed                   pipack
+     0000446A  _sync_palette_shadow               pipack
+     00004486  _fast_out_256                      pipack
+     00004687  _apply_palette                     pipack
+     0000469C  _frameswap                         pipack
+     000046DE  _init_palette                      pipack
+     000046EE  _copyframe                         pipack
+     00004701  _check_stop_key                    pipack
+     0000471D  _mv2play                           pipack
+     00004837  _menu                              pipack
+     0000485B  _HMMC1                             hmmc
+     000048CD  _src_msx3_alf                      msx3_alf
+     000050D4  _src_msx3_alf_len                  msx3_alf
+     000050D6  _SetSC5Palette                     
+     0000510B  _RestoreSC5Palette                 
+     00005150  _Width                             width
+     000051A5  _Screen                            
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER0                            00000000    00000021 =          33. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004010  crt0msx.32k.4000.29                
+     00004011  crt0msx.32k.4000.30                
+     00004014  crt0msx.32k.4000.34                
+     00004017  crt0msx.32k.4000.35                
+     0000401B  crt0msx.32k.4000.36                
+     0000401E  crt0msx.32k.4000.37                
+ASxxxx Linker V03.00 + NoICE + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSINIT                             000051C5    00000000 =           0. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000051C5  gsinit                             
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSFINAL                            000051C5    00000001 =           1. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000051C5  crt0msx.32k.4000.225               
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C000    0000001E =          30. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C000  _palette_shadow                    pipack
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZED                        0000C01E    0000000B =          11. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C01E  _display_page                      pipack
+     0000C01F  _palette_shadow_valid              pipack
+     0000C020  _VDP                               pipack
+ASxxxx Linker V03.00 + NoICE + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZER                        0000C029    0000000B =          11. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 16.
+
+Files Linked                              [ module(s) ]
+
+out/crt0msx.32k.4000.rel                  [  ]
+out/vdp_tms9918.rel                       [  ]
+out/pipack.rel                            [ pipack ]
+out/hmmc.rel                              [ hmmc ]
+out/msx3.rel                              [ msx3_alf ]
+
+
+Libraries Linked                          [ object file ]
+
+libs/fusion.lib                           [ setpalette.rel ]
+libs/fusion.lib                           [ width.rel ]
+libs/fusion.lib                           [ screen.rel ]
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 17.
+
+User Base Address Definitions
+
+_CODE = 0x4020
+_DATA = 0xc000
+
+

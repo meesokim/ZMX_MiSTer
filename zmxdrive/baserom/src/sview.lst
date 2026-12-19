@@ -1,0 +1,770 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 1.
+Hexadecimal [24-Bits]
+
+
+
+                                      1 .area _HEADER (ABS)
+                                      2 ; Reset vector
+      008000                          3 	.org 0x8000
+      008000 41                       4 	.db  0x41
+      008001 42                       5 	.db  0x42
+      008002 30 92                    6 	.dw  main 
+      008004 00 00                    7 	.dw  0x0000
+      008006 00 00                    8 	.dw  0x0000
+      008008 00 00                    9 	.dw  0x0000
+      00800A 00 00                   10 	.dw  0x0000
+      00800C 00 00                   11 	.dw  0x0000
+      00800E 42 41                   12 	.dw  0x4142
+      008D57                         13     .org  #0x8D57
+      008D57 DB A8            [11]   14  		IN   A,(#0xA8)
+      008D59 21 0B C2         [10]   15  		LD   HL,#_subslot3
+      008D5C 57               [ 4]   16  		LD   D,A
+      008D5D 3E 3F            [ 7]   17  		LD   A,#0B00111111
+      008D5F A2               [ 4]   18  		AND  D
+      008D60 4F               [ 4]   19  		LD   C,A
+      008D61 06 04            [ 7]   20  		LD   B,#4
+      008D63 F3               [ 4]   21  		DI 
+      008D64 78               [ 4]   22 2$:	LD   A,B
+      008D65 3D               [ 4]   23  		DEC  A
+      008D66 CB 27            [ 8]   24  		SLA  A
+      008D68 CB 27            [ 8]   25  		SLA  A
+      008D6A CB 27            [ 8]   26  		SLA  A
+      008D6C CB 27            [ 8]   27  		SLA  A
+      008D6E CB 27            [ 8]   28  		SLA  A
+      008D70 CB 27            [ 8]   29  		SLA  A
+      008D72 81               [ 4]   30  		ADD  A,C
+      008D73 D3 A8            [11]   31  		OUT  (#0xA8),A
+      008D75 7E               [ 7]   32  		LD   A,(HL)
+      008D76 2B               [ 6]   33  		DEC  HL
+      008D77 2F               [ 4]   34  		CPL 
+      008D78 32 FF FF         [13]   35  		LD   (#0xFFFF),A
+      008D7B 10 E7            [13]   36  		DJNZ 2$
+      008D7D 7A               [ 4]   37  		LD   A,D
+      008D7E D3 A8            [11]   38  		OUT  (#0xA8),A
+      008D80 FB               [ 4]   39  		EI 
+      008D81 C9               [10]   40  		RET
+      008D82                         41 salcxt:
+      008D82 DB A8            [11]   42  		IN   A,(#0xA8)
+      008D84 21 0C C2         [10]   43  		LD   HL,#_ramsslot
+      008D87 57               [ 4]   44  		LD   D,A
+      008D88 3E 3F            [ 7]   45  		LD   A,#0B00111111
+      008D8A A2               [ 4]   46  		AND  D
+      008D8B 4F               [ 4]   47  		LD   C,A
+      008D8C 06 04            [ 7]   48  		LD   B,#4
+      008D8E F3               [ 4]   49  		DI 
+      008D8F 78               [ 4]   50  0$:	LD   A,B		; Copy slots info
+      008D90 3D               [ 4]   51  		DEC  A			; to variables
+      008D91 CB 27            [ 8]   52  		SLA  A
+      008D93 CB 27            [ 8]   53  		SLA  A
+      008D95 CB 27            [ 8]   54  		SLA  A
+      008D97 CB 27            [ 8]   55  		SLA  A
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 2.
+Hexadecimal [24-Bits]
+
+
+
+      008D99 CB 27            [ 8]   56  		SLA  A
+      008D9B CB 27            [ 8]   57  		SLA  A
+      008D9D 81               [ 4]   58  		ADD  A,C
+      008D9E D3 A8            [11]   59  		OUT  (#0xA8),A
+      008DA0 3A FF FF         [13]   60  		LD   A,(#0xFFFF)
+      008DA3 2B               [ 6]   61  		DEC  HL
+      008DA4 77               [ 7]   62  		LD   (HL),A
+      008DA5 10 E8            [13]   63  		DJNZ 0$
+      008DA7 7A               [ 4]   64  		LD   A,D
+      008DA8 D3 A8            [11]   65  		OUT  (#0xA8),A
+      008DAA 06 30            [ 7]   66  		LD   B,#0B00110000
+      008DAC A0               [ 4]   67  		AND  B
+      008DAD CB 3F            [ 8]   68  		SRL  A
+      008DAF CB 3F            [ 8]   69  		SRL  A
+      008DB1 CB 3F            [ 8]   70  		SRL  A
+      008DB3 CB 3F            [ 8]   71  		SRL  A
+      008DB5 32 07 C2         [13]   72  		LD   (#_ramslot),A		; Indicate the RAM slot
+      008DB8 3A FF FF         [13]   73  		LD   A,(#0xFFFF)
+      008DBB 0E F0            [ 7]   74  		LD   C,#0B11110000
+      008DBD A1               [ 4]   75  		AND  C
+      008DBE 4F               [ 4]   76  		LD   C,A
+      008DBF CB 3F            [ 8]   77  		SRL  A
+      008DC1 CB 3F            [ 8]   78  		SRL  A
+      008DC3 CB 3F            [ 8]   79  		SRL  A
+      008DC5 CB 3F            [ 8]   80  		SRL  A
+      008DC7 81               [ 4]   81  		ADD  A,C
+      008DC8 2F               [ 4]   82  		CPL 
+      008DC9 32 FF FF         [13]   83  		LD   (#0xFFFF),A		; Set RAM slot to RAM RAM RAM RAM
+      008DCC 32 0C C2         [13]   84 		LD   (#_ramsslot),A		; Save variable
+      008DCF FB               [ 4]   85  		EI 
+      008DD0 C9               [10]   86  		RET 
+                                     87 
+      008DD1                         88  		.org  0x8DD1
+      008DD1 ED 5B 04 C2      [20]   89  		LD   DE,(#_adroffs)	; Address of copy
+      008DD5 21 02 C2         [10]   90  		LD   HL,#_curslot		; Configure SLOT
+      008DD8 4E               [ 7]   91  		LD   C,(HL)
+      008DD9 21 01 C2         [10]   92  		LD   HL,#_curpage
+      008DDC 46               [ 7]   93  		LD   B,(HL)		; Load current page
+      008DDD AF               [ 4]   94  		XOR  A
+      008DDE B8               [ 4]   95  		CP   B
+      008DDF 3E 03            [ 7]   96  		LD   A,#0B00000011	; If page is 0
+      008DE1 28 38            [12]   97  		JR   Z,SLT0
+      008DE3 CB 21            [ 8]   98  		SLA  C
+      008DE5 CB 21            [ 8]   99  		SLA  C
+      008DE7 CB 21            [ 8]  100  		SLA  C
+      008DE9 CB 21            [ 8]  101  		SLA  C
+      008DEB 3A 07 C2         [13]  102  		LD   A,(#_ramslot)
+      008DEE 47               [ 4]  103  		LD   B,A
+      008DEF 3A 02 C2         [13]  104  		LD   A,(#_curslot)
+      008DF2 B8               [ 4]  105  		CP   B
+      008DF3 20 24            [12]  106  		JR   NZ,PGII		; If slot is not RAM, go to PGII
+      008DF5 3A 0C C2         [13]  107  SLRAM:	LD   A,(#_ramsslot)
+      008DF8 32 00 C2         [13]  108  		LD   (#0xC200),A
+      008DFB 4F               [ 4]  109  		LD   C,A
+      008DFC 3E CF            [ 7]  110  		LD   A,#0B11001111
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 3.
+Hexadecimal [24-Bits]
+
+
+
+      008DFE A1               [ 4]  111  		AND  C
+      008DFF 47               [ 4]  112  		LD   B,A
+      008E00 3A 03 C2         [13]  113  		LD   A,(#_cursslot)
+      008E03 CB 27            [ 8]  114  		SLA  A
+      008E05 CB 27            [ 8]  115  		SLA  A
+      008E07 CB 27            [ 8]  116  		SLA  A
+      008E09 CB 27            [ 8]  117  		SLA  A
+      008E0B 80               [ 4]  118  		ADD  A,B
+      008E0C 32 FF FF         [13]  119  		LD   (#0xFFFF),A
+      008E0F 0E 01            [ 7]  120  		LD   C,#1
+      008E11 21 00 40         [10]  121  		LD   HL,#0x4000
+      008E14 11 00 80         [10]  122 		LD   DE,#0x8000
+      008E17 18 10            [12]  123  		JR   _LOOP		; Use of "JR" necessary due to code replication at C000 
+      008E19 3E 30            [ 7]  124  PGII:	LD   A,#0B00110000	; If page 2
+      008E1B 21 00 C2         [10]  125  SLT0:	LD   HL,#_slotconf
+      008E1E 46               [ 7]  126  		LD   B,(HL)
+      008E1F 2F               [ 4]  127  		CPL 
+      008E20 A0               [ 4]  128  		AND  B
+      008E21 81               [ 4]  129  		ADD  A,C
+      008E22 D3 A8            [11]  130  		OUT  (#0xA8),A
+      008E24 0E 00            [ 7]  131  		LD   C,#0		; Indicates that it is not RAM+PG2
+      008E26 21 00 40         [10]  132  		LD   HL,#0x4000
+      008E29                        133  _LOOP:
+      008E29 1A               [ 7]  134  1$:	LD   A,(DE)
+      008E2A 77               [ 7]  135  		LD   (HL),A
+      008E2B 23               [ 6]  136  		INC  HL
+      008E2C 13               [ 6]  137  		INC  DE
+      008E2D AF               [ 4]  138  		XOR  A
+      008E2E BD               [ 4]  139  		CP   L
+      008E2F 20 F8            [12]  140  		JR   NZ,1$
+      008E31 3E 80            [ 7]  141  		LD   A,#0x80
+      008E33 BC               [ 4]  142  		CP   H
+      008E34 20 F3            [12]  143  		JR   NZ,1$
+      008E36 AF               [ 4]  144  		XOR  A
+      008E37 B9               [ 4]  145  		CP   C
+      008E38 28 07            [12]  146  		JR   Z,_LOOP1
+      008E3A 3A 00 C2         [13]  147  		LD   A,(#0xC200)
+      008E3D 32 FF FF         [13]  148  		LD   (#0xFFFF),A
+      008E40 C9               [10]  149  		RET 
+      008E41 78               [ 4]  150 _LOOP1:	LD   A,B
+      008E42 D3 A8            [11]  151  		OUT  (#0xA8),A
+      008E44 C9               [10]  152  		RET 
+                                    153 
+      009000                        154  		.org  0x9000
+      009000 11 45 8E         [10]  155  		LD   DE,#0x8E45		; Address of compressed screen
+      009003 21 01 00         [10]  156  		LD   HL,#1
+      009006 1A               [ 7]  157  INICIO:	LD   A,(DE)
+      009007 F6 00            [ 7]  158  		OR   #0
+      009009 28 0C            [12]  159  		JR   Z,_LOOP3
+      00900B 47               [ 4]  160  		LD   B,A
+      00900C 13               [ 6]  161  		INC  DE
+      00900D 1A               [ 7]  162  		LD   A,(DE)
+      00900E CD 4D 00         [17]  163  _LOOP2:     CALL 0x004D
+      009011 23               [ 6]  164  		INC  HL
+      009012 10 FA            [13]  165  		DJNZ _LOOP2
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 4.
+Hexadecimal [24-Bits]
+
+
+
+      009014 13               [ 6]  166  		INC  DE
+      009015 18 EF            [12]  167  		JR   INICIO
+      009017                        168 _LOOP3:
+      009017 C9               [10]  169 	    RET 
+                                    170 
+      009018                        171  		.org  0x9018
+      009018 ED 5B 04 C2      [20]  172  		LD   DE,(#_adroffs)	; Memory position
+      00901C CD 7A 90         [17]  173  		CALL TESTE		; Test to adjust to 0x4000
+      00901F 21 0C 01         [10]  174  		LD   HL,#268		; Initial position of text
+      009022 D9               [ 4]  175  		EXX 			; Chage registers
+      009023 06 10            [ 7]  176  		LD   B,#16		; 16 text lines
+      009025 21 F2 00         [10]  177  		LD   HL,#242		; Hexadecimal inital position
+      009028 D9               [ 4]  178  LE:	EXX 			; Change back registers
+      009029 06 08            [ 7]  179  		LD   B,#8
+      00902B 1A               [ 7]  180  LI:	LD   A,(DE)
+      00902C 4F               [ 4]  181  		LD   C,A
+      00902D FE 21            [ 7]  182  		CP   #33			; Start to print text
+      00902F DA 36 90         [10]  183  		JP   C,DOT
+      009032 FE 7F            [ 7]  184  		CP   #127
+      009034 38 02            [12]  185  		JR   C,NDOT
+      009036 3E 2E            [ 7]  186  DOT:	LD   A,#46
+      009038 CD 4D 00         [17]  187  NDOT:	CALL #0x004D
+      00903B 13               [ 6]  188  		INC  DE
+      00903C 23               [ 6]  189  		INC  HL			; End of print
+      00903D 79               [ 4]  190  		LD   A,C
+      00903E D9               [ 4]  191  		EXX 			; Change registers
+      00903F 4F               [ 4]  192  		LD   C,A
+      009040 E6 F0            [ 7]  193  		AND  #0B11110000		; Start hexadecimal print
+      009042 CB 3F            [ 8]  194  		SRL  A
+      009044 CB 3F            [ 8]  195  		SRL  A
+      009046 CB 3F            [ 8]  196  		SRL  A
+      009048 CB 3F            [ 8]  197  		SRL  A
+      00904A FE 0A            [ 7]  198  		CP   #10
+      00904C 38 02            [12]  199  		JR   C,NUM1
+      00904E C6 07            [ 7]  200  		ADD  A,#7
+      009050 C6 30            [ 7]  201  NUM1:	ADD  A,#48
+      009052 CD 4D 00         [17]  202  		CALL #0x004D
+      009055 79               [ 4]  203  		LD   A,C
+      009056 E6 0F            [ 7]  204  		AND  #0B00001111
+      009058 FE 0A            [ 7]  205  		CP   #10
+      00905A 38 02            [12]  206  		JR   C,NUM2
+      00905C C6 07            [ 7]  207  		ADD  A,#7
+      00905E C6 30            [ 7]  208  NUM2:	ADD  A,#48
+      009060 23               [ 6]  209  		INC  HL
+      009061 CD 4D 00         [17]  210  		CALL #0x004D
+      009064 23               [ 6]  211  		INC  HL
+      009065 23               [ 6]  212  		INC  HL			; End of hexadecimal print
+      009066 D9               [ 4]  213  		EXX 			; Change back registers
+      009067 10 C2            [13]  214  		DJNZ LI
+      009069 D9               [ 4]  215  		EXX 			; Change registers
+      00906A 11 10 00         [10]  216  		LD   DE,#16		; Next hexadecimal line
+      00906D 19               [11]  217  		ADD  HL,DE
+      00906E D9               [ 4]  218  		EXX 			; Change back registers
+      00906F D5               [11]  219  		PUSH DE
+      009070 11 20 00         [10]  220  		LD   DE,#32
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 5.
+Hexadecimal [24-Bits]
+
+
+
+      009073 19               [11]  221  		ADD  HL,DE
+      009074 D1               [10]  222  		POP  DE
+      009075 D9               [ 4]  223  		EXX 			; Change registers
+      009076 10 B0            [13]  224  		DJNZ LE
+      009078 D9               [ 4]  225  		EXX 			; Change back registers
+      009079 C9               [10]  226  		RET 
+      00907A 21 01 C2         [10]  227  TESTE:	LD   HL,#_curpage
+      00907D 7E               [ 7]  228  		LD   A,(HL)
+      00907E 06 01            [ 7]  229  		LD   B,#1		; Check if page is 1
+      009080 B8               [ 4]  230  		CP B
+      009081 C8               [11]  231  		RET Z			; Return if true
+      009082 06 01            [ 7]  232  		LD   B,#1
+      009084 B8               [ 4]  233  		CP   B
+      009085 20 07            [12]  234  		JR   NZ,AK2
+      009087 21 00 40         [10]  235  		LD   HL,#0x4000		; If page is 0, add 4000 to address
+      00908A 19               [11]  236  AK1:	ADD  HL,DE		; Fix address topage 1
+      00908B 54               [ 4]  237  		LD   D,H
+      00908C 5D               [ 4]  238  		LD   E,L
+      00908D C9               [10]  239  		RET 
+      00908E 21 00 C0         [10]  240  AK2:	LD   HL,#0xC000		; If page is 2, add C000 to address
+      009091 06 02            [ 7]  241  		LD   B,#2
+      009093 B8               [ 4]  242  		CP   B
+      009094 28 F4            [12]  243  		JR   Z,AK1
+      009096 21 00 80         [10]  244  		LD HL,#0x8000		; If page is 3, add 8000 to address
+      009099 18 EF            [12]  245 		JR AK1
+                                    246 
+      00909B                        247  		.org  0x909B
+      00909B 21 06 C2         [10]  248  		LD   HL,#_block		; Print current block
+      00909E 7E               [ 7]  249  		LD   A,(HL)
+      00909F 16 01            [ 7]  250  		LD   D,#1
+      0090A1 5F               [ 4]  251  		LD   E,A
+      0090A2 21 A8 00         [10]  252  		LD   HL,#168
+      0090A5 CD AA 90         [17]  253  		CALL END
+      0090A8 18 23            [12]  254  		JR   E2
+      0090AA 7B               [ 4]  255  END:	LD   A,E
+      0090AB CB 3F            [ 8]  256  		SRL  A
+      0090AD CB 3F            [ 8]  257  		SRL  A
+      0090AF CB 3F            [ 8]  258  		SRL  A
+      0090B1 CB 3F            [ 8]  259  		SRL  A
+      0090B3 CD C4 90         [17]  260  		CALL ASCII
+      0090B6 CD 4D 00         [17]  261  		CALL #0x004D
+      0090B9 7B               [ 4]  262  END2:	LD   A,E
+      0090BA E6 0F            [ 7]  263  		AND  #0B00001111
+      0090BC CD C4 90         [17]  264  		CALL ASCII
+      0090BF 23               [ 6]  265  		INC  HL
+      0090C0 CD 4D 00         [17]  266  		CALL #0x004D
+      0090C3 C9               [10]  267  		RET 
+      0090C4 FE 0A            [ 7]  268  ASCII:	CP   #10
+      0090C6 38 02            [12]  269  		JR   C,NUM3
+      0090C8 C6 07            [ 7]  270  		ADD  A,#7
+      0090CA C6 30            [ 7]  271  NUM3:	ADD  A,#48
+      0090CC C9               [10]  272  		RET 
+      0090CD ED 5B 04 C2      [20]  273  E2:	LD   DE,(#_adroffs)	; Print current address
+      0090D1 21 7F 00         [10]  274  		LD   HL,#127
+      0090D4 19               [11]  275  		ADD  HL,DE
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 6.
+Hexadecimal [24-Bits]
+
+
+
+      0090D5 44               [ 4]  276  		LD   B,H
+      0090D6 4D               [ 4]  277  		LD   C,L
+      0090D7 21 B2 00         [10]  278  		LD   HL,#178
+      0090DA CD AA 90         [17]  279  		CALL END
+      0090DD 21 B0 00         [10]  280  		LD   HL,#176
+      0090E0 5A               [ 4]  281  		LD   E,D
+      0090E1 CD AA 90         [17]  282  		CALL END
+      0090E4 50               [ 4]  283  		LD   D,B
+      0090E5 59               [ 4]  284  		LD   E,C
+      0090E6 21 B7 00         [10]  285  		LD   HL,#183
+      0090E9 CD AA 90         [17]  286  		CALL END
+      0090EC 21 B5 00         [10]  287  		LD   HL,#181
+      0090EF 5A               [ 4]  288  		LD   E,D
+      0090F0 CD AA 90         [17]  289  		CALL END
+      0090F3 21 02 C2         [10]  290  		LD   HL,#_curslot		; Print current slot
+      0090F6 7E               [ 7]  291  		LD   A,(HL)
+      0090F7 5F               [ 4]  292  		LD   E,A
+      0090F8 21 56 00         [10]  293  		LD   HL,#86
+      0090FB CD B9 90         [17]  294  		CALL END2
+      0090FE 21 03 C2         [10]  295  		LD   HL,#_cursslot		; Print current subslot
+      009101 7E               [ 7]  296  		LD   A,(HL)
+      009102 5F               [ 4]  297  		LD   E,A
+      009103 21 58 00         [10]  298  		LD   HL,#88
+      009106 CD B9 90         [17]  299  		CALL END2
+      009109 21 01 C2         [10]  300  		LD   HL,#_curpage		; Print current page
+      00910C 7E               [ 7]  301  		LD   A,(HL)		; and the limits (?000-?FFF)
+      00910D 47               [ 4]  302  		LD   B,A
+      00910E AF               [ 4]  303  		XOR  A
+      00910F B8               [ 4]  304  		CP   B
+      009110 20 05            [12]  305  		JR   NZ,P1
+      009112 11 03 00         [10]  306  		LD   DE,#0x0003
+      009115 18 19            [12]  307  		JR   PP
+      009117 3E 01            [ 7]  308  P1:	LD   A,#1
+      009119 B8               [ 4]  309  		CP   B
+      00911A 20 05            [12]  310  		JR   NZ,P2
+      00911C 11 07 04         [10]  311  		LD   DE,#0x0407
+      00911F 18 0F            [12]  312  		JR   PP
+      009121 3E 02            [ 7]  313  P2:	LD   A,#2
+      009123 B8               [ 4]  314  		CP   B
+      009124 20 05            [12]  315  		JR   NZ,P3
+      009126 11 0B 08         [10]  316  		LD   DE,#0x080B
+      009129 18 05            [12]  317  		JR   PP
+      00912B 3E 03            [ 7]  318  P3:	LD   A,#3
+      00912D 11 0F 0C         [10]  319  		LD   DE,#0x0C0F
+      009130 21 6A 00         [10]  320  PP:	LD   HL,#106
+      009133 CD B9 90         [17]  321  		CALL END2
+      009136 5A               [ 4]  322  		LD   E,D
+      009137 21 65 00         [10]  323  		LD   HL,#101
+      00913A CD B9 90         [17]  324  		CALL END2
+      00913D 21 62 00         [10]  325  		LD   HL,#98
+      009140 58               [ 4]  326  		LD   E,B
+      009141 CD B9 90         [17]  327  		CALL END2
+      009144 C9               [10]  328  		RET 
+                                    329 
+      009145                        330  		.org  0x9145
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 7.
+Hexadecimal [24-Bits]
+
+
+
+      009145                        331 mudaslt:         
+      009145 3A 0C C2         [13]  332  		LD   A,(#_ramsslot)		; * Set to RAM RAM RAM RAM
+      009148 32 FF FF         [13]  333  		LD   (#0xFFFF),A		; *
+      00914B F3               [ 4]  334  		DI			; Disable interruptions
+      00914C 3A 07 C2         [13]  335  		LD   A,(#_ramslot)		; *
+      00914F 47               [ 4]  336  		LD   B,A		; *
+      009150 3A 02 C2         [13]  337  		LD   A,(#_curslot)		; *  Check if slot is RAM
+      009153 B8               [ 4]  338  		CP   B			; *
+      009154 C2 65 91         [10]  339  		JP   NZ,NORM		; *  and the page is 2
+      009157 06 02            [ 7]  340  		LD   B,#2		; *
+      009159 3A 01 C2         [13]  341  		LD   A,(#_curpage)		; *  If yes, call routine at C000
+      00915C B8               [ 4]  342  		CP   B			; *
+      00915D C2 65 91         [10]  343  		JP   NZ,NORM		; *
+      009160 CD 00 C0         [17]  344  		CALL 0xC000		; *
+      009163 FB               [ 4]  345 		EI			; Enable interruptions
+      009164 C9               [10]  346  		RET 
+      009165 21 00 C2         [10]  347  NORM:	LD   HL,#_slotconf
+      009168 7E               [ 7]  348  		LD   A,(HL)
+      009169 C3 BC 91         [10]  349  		JP   ENASS		; Call change subslots routine
+      00916C 21 01 C2         [10]  350  INI:	LD   HL,#_curpage		; Check current page
+      00916F 46               [ 7]  351  		LD   B,(HL)
+      009170 50               [ 4]  352  		LD   D,B
+      009171 3E 02            [ 7]  353  		LD   A,#2
+      009173 B8               [ 4]  354  		CP   B
+      009174 20 05            [12]  355  		JR   NZ,N1		; If page is NOT 2, then go to N1
+      009176 CD 00 C0         [17]  356  D0:	CALL #0xC000		; If it is, call the routine at C000 (page 3)
+      009179 18 3C            [12]  357  		JR   .FIM4
+      00917B AF               [ 4]  358  N1:	XOR  A			; 
+      00917C B8               [ 4]  359  		CP   B			; If page is 0 then
+      00917D 20 02            [12]  360  		JR   NZ,N2		; Call routine at page 3
+      00917F 18 F5            [12]  361  		JR   D0			;
+      009181 21 02 C2         [10]  362  N2:	LD   HL,#_curslot
+      009184 4E               [ 7]  363  		LD   C,(HL)
+      009185 3E 03            [ 7]  364  		LD   A,#3
+      009187 CB 21            [ 8]  365  LI1:	SLA  C
+      009189 CB 21            [ 8]  366  		SLA  C
+      00918B CB 27            [ 8]  367  		SLA  A
+      00918D CB 27            [ 8]  368  		SLA  A
+      00918F 10 F6            [13]  369  		DJNZ LI1
+      009191 2F               [ 4]  370  LF1:	CPL 
+      009192 47               [ 4]  371  		LD   B,A
+      009193 DB A8            [11]  372  		IN   A,(#0xA8)
+      009195 A0               [ 4]  373  		AND  B
+      009196 B1               [ 4]  374  		OR   C
+      009197 D3 A8            [11]  375  		OUT  (#0xA8),A		; Make slot active on page 0 or 3
+      009199 3E 03            [ 7]  376  		LD   A,#3
+      00919B BA               [ 4]  377  		CP   D
+      00919C 28 02            [12]  378  		JR   Z,COPY		; If page is 3 then set copy to C000
+      00919E 18 17            [12]  379  		JR   .FIM4		; Else end
+      0091A0 11 00 C0         [10]  380  COPY:	LD   DE,#0xC000
+      0091A3 21 00 40         [10]  381  		LD   HL,#0x4000
+      0091A6 1A               [ 7]  382  L3:	LD   A,(DE)
+      0091A7 77               [ 7]  383  		LD   (HL),A
+      0091A8 13               [ 6]  384  		INC  DE
+      0091A9 23               [ 6]  385  		INC  HL
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 8.
+Hexadecimal [24-Bits]
+
+
+
+      0091AA AF               [ 4]  386  		XOR  A
+      0091AB BB               [ 4]  387  		CP   E
+      0091AC 20 F8            [12]  388  		JR   NZ,L3
+      0091AE BA               [ 4]  389  		CP   D
+      0091AF 20 F5            [12]  390  		JR   NZ,L3
+      0091B1 21 00 C2         [10]  391  		LD   HL,#_slotconf
+      0091B4 7E               [ 7]  392  		LD   A,(HL)
+      0091B5 D3 A8            [11]  393  		OUT  (#0xA8),A
+      0091B7 CD 17 92         [17]  394  .FIM4:	CALL RCRAM
+      0091BA FB               [ 4]  395  		EI 
+      0091BB C9               [10]  396  		RET 
+      0091BC 21 02 C2         [10]  397  ENASS:	LD   HL,#_curslot		; Change to required subslot
+      0091BF 4E               [ 7]  398  		LD   C,(HL)		; (B002 e B003)
+      0091C0 06 03            [ 7]  399  		LD   B,#3
+      0091C2 CB 21            [ 8]  400  ENL1:	SLA  C
+      0091C4 CB 21            [ 8]  401  		SLA  C
+      0091C6 10 FA            [13]  402  		DJNZ ENL1
+      0091C8 06 3F            [ 7]  403  		LD   B,#0B00111111
+      0091CA A0               [ 4]  404  		AND  B
+      0091CB 81               [ 4]  405  		ADD  A,C
+      0091CC D3 A8            [11]  406  		OUT  (#0xA8),A		; Make SLxxxxxx
+      0091CE 21 01 C2         [10]  407  		LD   HL,#_curpage
+      0091D1 46               [ 7]  408  		LD   B,(HL)
+      0091D2 21 03 C2         [10]  409  		LD   HL,#_cursslot
+      0091D5 56               [ 7]  410  		LD   D,(HL)
+      0091D6 AF               [ 4]  411  		XOR  A
+      0091D7 B8               [ 4]  412  		CP   B
+      0091D8 3E 03            [ 7]  413  		LD   A,#3
+      0091DA 28 0A            [12]  414  		JR   Z,ENN1
+      0091DC CB 22            [ 8]  415  ENL2:	SLA  D
+      0091DE CB 22            [ 8]  416  		SLA  D
+      0091E0 CB 27            [ 8]  417  		SLA  A
+      0091E2 CB 27            [ 8]  418  		SLA  A
+      0091E4 10 F6            [13]  419  		DJNZ ENL2
+      0091E6 2F               [ 4]  420  ENN1:	CPL 
+      0091E7 4F               [ 4]  421  		LD   C,A
+      0091E8 21 FF FF         [10]  422  		LD   HL,#0xFFFF
+      0091EB 7E               [ 7]  423  		LD   A,(HL)
+      0091EC 2F               [ 4]  424  		CPL 
+      0091ED A1               [ 4]  425  		AND  C
+      0091EE 82               [ 4]  426  		ADD  A,D
+      0091EF 77               [ 7]  427  		LD   (HL),A
+      0091F0 21 00 C2         [10]  428  		LD   HL,#_slotconf
+      0091F3 7E               [ 7]  429  		LD   A,(HL)
+      0091F4 D3 A8            [11]  430  		OUT  (#0xA8),A
+      0091F6 C3 6C 91         [10]  431  		JP   INI		; Forbidden the use of stacks (RET) here (slot RAM.x) 
+      0091F9 DB A8            [11]  432  RETSS:	IN   A,(#0xA8)		; Recover slot
+      0091FB 57               [ 4]  433  		LD   D,A
+      0091FC 21 02 C2         [10]  434  		LD   HL,#_curslot
+      0091FF 4E               [ 7]  435  		LD   C,(HL)
+      009200 06 03            [ 7]  436  		LD   B,#3
+      009202 CB 21            [ 8]  437  REL1:	SLA  C
+      009204 CB 21            [ 8]  438  		SLA  C
+      009206 10 FA            [13]  439  		DJNZ REL1
+      009208 06 3F            [ 7]  440  		LD   B,#0B00111111
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 9.
+Hexadecimal [24-Bits]
+
+
+
+      00920A A0               [ 4]  441  		AND  B
+      00920B 81               [ 4]  442  		ADD  A,C
+      00920C D3 A8            [11]  443  		OUT  (#0xA8),A
+      00920E AF               [ 4]  444  		XOR  A
+      00920F 21 FF FF         [10]  445  		LD   HL,#0xFFFF
+      009212 77               [ 7]  446  		LD   (HL),A
+      009213 7A               [ 4]  447  		LD   A,D
+      009214 D3 A8            [11]  448  		OUT  (#0xA8),A
+      009216 C9               [10]  449  		RET 
+      009217 3A 01 C2         [13]  450  RCRAM:	LD   A,(#_curpage)
+      00921A 06 01            [ 7]  451  		LD   B,#1
+      00921C B8               [ 4]  452  		CP   B
+      00921D C8               [11]  453  		RET  Z			; If page is 1, back
+      00921E 3A 02 C2         [13]  454  		LD   A,(#_curslot)
+      009221 47               [ 4]  455  		LD   B,A
+      009222 3A 07 C2         [13]  456  		LD   A,(#_ramslot)
+      009225 B8               [ 4]  457  		CP   B			; The current slot is RAM?
+      009226 C2 F9 91         [10]  458  		JP   NZ,RETSS		; If not, got to RETSS
+      009229 3A 0C C2         [13]  459  RCR:	LD   A,(#_ramsslot)		; If it is, recover RAM subslots
+      00922C 32 FF FF         [13]  460  		LD   (#0xFFFF),A
+      00922F C9               [10]  461  		RET 
+                                    462 
+      009230                        463  		.org  0x9230
+      009230                        464 main:
+      009230 CD 6C 00         [17]  465  		CALL 0x6C		; INITTXT (Screen 0)
+      009233 21 A9 FC         [10]  466  		LD   HL,#0xFCA9		; *
+      009236 3E 01            [ 7]  467  		LD   A,#1		; * Hide cursor 
+      009238 77               [ 7]  468  		LD   (HL),A		; *
+      009239 11 0C 8E         [10]  469  		LD   DE,#0x8E0C		; % 
+      00923C 21 00 C0         [10]  470  		LD   HL,#0xC000		; %
+      00923F 06 39            [ 7]  471  		LD   B,#0x39		; % Copy "copyslot"
+      009241 1A               [ 7]  472  SLFC:	LD   A,(DE)		; % to page 3
+      009242 77               [ 7]  473  		LD   (HL),A		; % 
+      009243 13               [ 6]  474  		INC  DE			; %
+      009244 23               [ 6]  475  		INC  HL			; %
+      009245 10 FA            [13]  476  		DJNZ SLFC		; %
+      009247 CD 00 90         [17]  477  		CALL 0x9000		; Extract and print the screen
+      00924A CD 82 8D         [17]  478 		CALL salcxt		; Call "salcxt"
+      00924D DB A8            [11]  479  		IN   A,(#0xA8)		; *
+      00924F 47               [ 4]  480  		LD   B,A		; *
+      009250 3E 30            [ 7]  481  		LD   A,#0B00110000	; * Get slots configuration
+      009252 A0               [ 4]  482  		AND  B			; * and chage the format to
+      009253 CB 3F            [ 8]  483  		SRL  A			; * RAM RAM RAM ROM 
+      009255 CB 3F            [ 8]  484  		SRL  A			; *  3   2   1   0   
+      009257 B0               [ 4]  485  		OR   B			; *
+      009258 D3 A8            [11]  486  		OUT  (#0xA8),A		; *
+      00925A 21 00 C2         [10]  487  		LD   HL,#_slotconf		; % Notify slots configuration 
+      00925D 77               [ 7]  488  		LD   (HL),A		; % to B000
+      00925E AF               [ 4]  489  		XOR  A			; Clear register A
+      00925F 06 06            [ 7]  490  		LD   B,#6		; *
+      009261 23               [ 6]  491  LP1:	INC  HL			; * Clear all variables
+      009262 77               [ 7]  492  		LD   (HL),A		; * from B001 to B006
+      009263 10 FC            [13]  493  		DJNZ LP1		; *
+      009265 CD 45 91         [17]  494  		CALL mudaslt		; Routine "Muda Slot" (change slot)
+      009268 CD 18 90         [17]  495  TECL:	CALL 0x9018		; Routine "Dump de Memoria" (memory dump)
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 10.
+Hexadecimal [24-Bits]
+
+
+
+      00926B CD 9B 90         [17]  496  		CALL 0x909B		; Routine "Informacoes" (informations)
+      00926E CD 9F 00         [17]  497  		CALL 0x9F		; CHGET - wait for key pressed
+      009271 47               [ 4]  498  		LD   B,A		; % 
+      009272 06 1B            [ 7]  499  		LD   B,#0x1B		; % 
+      009274 B8               [ 4]  500  		CP   B			; % 
+      009275 28 3D            [12]  501  		JR   Z,ESC		; % 
+      009277 06 1D            [ 7]  502  		LD   B,#0x1D		; % 
+      009279 B8               [ 4]  503  		CP   B			; % 
+      00927A 28 51            [12]  504  		JR   Z,ESQ		; % 
+      00927C 06 1C            [ 7]  505  		LD   B,#0x1C		; % 
+      00927E B8               [ 4]  506  		CP   B			; % 
+      00927F 28 7A            [12]  507  		JR   Z,DIR		; % 
+      009281 06 1E            [ 7]  508  		LD   B,#0x1E		; % 
+      009283 B8               [ 4]  509  		CP   B			; % 
+      009284 CA 2F 93         [10]  510  		JP   Z,CIMA		; % 
+      009287 06 1F            [ 7]  511  		LD   B,#0x1F		; % 
+      009289 B8               [ 4]  512  		CP   B			; % 
+      00928A CA 4B 93         [10]  513  		JP   Z,BAIXO		; % 
+      00928D 06 53            [ 7]  514  		LD   B,#0x53		; % Switch (key)
+      00928F B8               [ 4]  515  		CP   B			; % {
+      009290 CA 68 93         [10]  516  		JP   Z,S		; %   case ...
+      009293 06 73            [ 7]  517  		LD   B,#0x73		; % }
+      009295 B8               [ 4]  518  		CP   B			; % 
+      009296 CA 68 93         [10]  519  		JP   Z,S		; % 
+      009299 06 50            [ 7]  520  		LD   B,#0x50		; % 
+      00929B B8               [ 4]  521  		CP   B			; % 
+      00929C CA 83 93         [10]  522  		JP   Z,P		; % 
+      00929F 06 70            [ 7]  523  		LD   B,#0x70		; % 
+      0092A1 B8               [ 4]  524  		CP   B			; % 
+      0092A2 CA 83 93         [10]  525  		JP   Z,P		; % 
+      0092A5 06 55            [ 7]  526  		LD   B,#0x55		; % 
+      0092A7 B8               [ 4]  527  		CP   B			; % 
+      0092A8 CA 7D 93         [10]  528  		JP   Z,U		; % 
+      0092AB 06 75            [ 7]  529  		LD   B,#0x75		; % 
+      0092AD B8               [ 4]  530  		CP   B			; % 
+      0092AE CA 7D 93         [10]  531  		JP   Z,U		; % 
+      0092B1 C3 68 92         [10]  532  		JP   TECL		; % 
+      0092B4 21 00 C2         [10]  533  ESC:	LD   HL,#_slotconf		; *
+      0092B7 7E               [ 7]  534  		LD   A,(HL)		; *
+      0092B8 47               [ 4]  535  		LD   B,A		; *
+      0092B9 3E F0            [ 7]  536  		LD   A,#0B11110000	; * Case Esc:
+      0092BB A0               [ 4]  537  		AND  B			; * Recover original slots configuration,
+      0092BC D3 A8            [11]  538  		OUT  (#0xA8),A		; * clear the screen an exit
+      0092BE CD B6 93         [17]  539 		CALL ZEROSS		; * 
+      0092C1 AF               [ 4]  540  		XOR  A			; *
+      0092C2 CD C3 00         [17]  541  		CALL 0xC3		; *
+      0092C5 CD 92 8D         [17]  542 		CALL 0x8D92		; * Recover context (recctx)
+      0092C8 AF               [ 4]  543 		XOR  A			; *
+      0092C9 32 A9 FC         [13]  544 		LD   (#0xFCA9),A		; * Recover system variable
+      0092CC C9               [10]  545  		RET 			; *
+      0092CD 21 06 C2         [10]  546  ESQ:	LD   HL,#_block		; % 
+      0092D0 46               [ 7]  547  		LD   B,(HL)		; % 
+      0092D1 3E FB            [ 7]  548  		LD   A,#0xFB		; % 
+      0092D3 80               [ 4]  549  		ADD  A,B		; % 
+      0092D4 06 FB            [ 7]  550  		LD   B,#0xFB		; % 
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 11.
+Hexadecimal [24-Bits]
+
+
+
+      0092D6 B8               [ 4]  551  		CP   B			; % 
+      0092D7 CA 68 92         [10]  552  		JP   Z,TECL		; % 
+      0092DA DA DF 92         [10]  553  		JP   C,ESQ1		; % Case Esq: (esquerda = left)
+      0092DD 3E 01            [ 7]  554  		LD   A,#1		; % Go back 5 memory pages
+      0092DF 77               [ 7]  555  ESQ1:	LD   (HL),A		; % 
+      0092E0 ED 5B 04 C2      [20]  556  		LD   DE,(#_adroffs)	; % 
+      0092E4 38 08            [12]  557  		JR   C,ESQ2		; % 
+      0092E6 2E 01            [ 7]  558  		LD   L,#1		; % 
+      0092E8 3E F0            [ 7]  559  		LD   A,#0xF0		; % 
+      0092EA A2               [ 4]  560  		AND  D			; % 
+      0092EB 67               [ 4]  561  		LD   H,A		; % 
+      0092EC 18 04            [12]  562  		JR   ESQ3		; % 
+      0092EE 21 80 FD         [10]  563  ESQ2:	LD   HL,#0xFD80		; % 
+      0092F1 19               [11]  564  		ADD  HL,DE		; % 
+      0092F2 22 04 C2         [16]  565  ESQ3:	LD   (#_adroffs),HL	; % 
+      0092F5 CD 18 90         [17]  566  		CALL 0x9018		; % 
+      0092F8 C3 68 92         [10]  567  		JP   TECL		; % 
+      0092FB 21 06 C2         [10]  568  DIR:	LD   HL,#_block		; * 
+      0092FE 46               [ 7]  569  		LD   B,(HL)		; * 
+      0092FF 3E 05            [ 7]  570  		LD   A,#5		; * 
+      009301 80               [ 4]  571  		ADD  A,B		; * 
+      009302 06 84            [ 7]  572  		LD   B,#0x84		; * 
+      009304 B8               [ 4]  573  		CP   B			; * 
+      009305 CA 68 92         [10]  574  		JP   Z,TECL		; * 
+      009308 06 7F            [ 7]  575  		LD   B,#0x7F		; * 
+      00930A B8               [ 4]  576  		CP   B			; * 
+      00930B DA 10 93         [10]  577  		JP   C,D1		; * 
+      00930E 3E 7F            [ 7]  578  		LD   A,#0x7F		; * Case Dir: (direita = right)
+      009310 77               [ 7]  579  D1:	LD   (HL),A		; * Go foward 5 memory pages
+      009311 ED 5B 04 C2      [20]  580  		LD   DE,(#_adroffs)	; * 
+      009315 38 0B            [12]  581  		JR   C,D2		; * 
+      009317 2E 80            [ 7]  582  		LD   L,#0x80		; * 
+      009319 3E F0            [ 7]  583  		LD   A,#0xF0		; * 
+      00931B A2               [ 4]  584  		AND  D			; * 
+      00931C 16 0F            [ 7]  585  		LD   D,#0xF		; * 
+      00931E 82               [ 4]  586  		ADD  A,D		; * 
+      00931F 67               [ 4]  587  		LD   H,A		; * 
+      009320 18 04            [12]  588  		JR   D3			; * 
+      009322 21 80 02         [10]  589  D2:	LD   HL,#0x0280		; * 
+      009325 19               [11]  590  		ADD  HL,DE		; * 
+      009326 22 04 C2         [16]  591  D3:	LD   (#_adroffs),HL	; * 
+      009329 CD 18 90         [17]  592  		CALL 0x9018		; * 
+      00932C C3 68 92         [10]  593  		JP   TECL		; * 
+      00932F 21 06 C2         [10]  594  CIMA:	LD   HL,#_block		; % 
+      009332 46               [ 7]  595  		LD   B,(HL)		; % 
+      009333 AF               [ 4]  596  		XOR  A			; % 
+      009334 B8               [ 4]  597  		CP   B			; % 
+      009335 CA 68 92         [10]  598  		JP   Z,TECL		; % 
+      009338 05               [ 4]  599  		DEC  B			; % Case Cima: (up)
+      009339 70               [ 7]  600  		LD   (HL),B		; % Go back 1 page 
+      00933A ED 5B 04 C2      [20]  601  		LD   DE,(#_adroffs)	; % 
+      00933E 21 80 FF         [10]  602  		LD   HL,#0xFF80		; % 
+      009341 19               [11]  603  		ADD  HL,DE		; % 
+      009342 22 04 C2         [16]  604  		LD   (#_adroffs),HL	; % 
+      009345 CD 18 90         [17]  605  		CALL 0x9018		; % 
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 12.
+Hexadecimal [24-Bits]
+
+
+
+      009348 C3 68 92         [10]  606  		JP   TECL		; % 
+      00934B 21 06 C2         [10]  607  BAIXO:	LD   HL,#_block		; * 
+      00934E 46               [ 7]  608  		LD   B,(HL)		; * 
+      00934F 3E 7F            [ 7]  609  		LD   A,#0x7F		; * 
+      009351 B8               [ 4]  610  		CP   B			; * 
+      009352 CA 68 92         [10]  611  		JP   Z,TECL		; * 
+      009355 04               [ 4]  612  		INC  B			; * Case Baixo: (down)
+      009356 70               [ 7]  613  		LD   (HL),B		; * Go foward 1 page
+      009357 ED 5B 04 C2      [20]  614  		LD   DE,(#_adroffs)	; * 
+      00935B 21 80 00         [10]  615  		LD   HL,#0x0080		; * 
+      00935E 19               [11]  616  		ADD  HL,DE		; * 
+      00935F 22 04 C2         [16]  617  		LD   (#_adroffs),HL	; * 
+      009362 CD 18 90         [17]  618  		CALL 0x9018		; * 
+      009365 C3 68 92         [10]  619  		JP   TECL		; * 
+      009368 21 02 C2         [10]  620  S:	LD   HL,#_curslot		; % 
+      00936B 7E               [ 7]  621  		LD   A,(HL)		; % 
+      00936C 3C               [ 4]  622  PUS:	INC  A			; %   
+      00936D 06 04            [ 7]  623  		LD   B,#4		; % 
+      00936F B8               [ 4]  624  		CP   B			; % Case S:
+      009370 20 01            [12]  625  		JR   NZ,S1		; % Go to next slot
+      009372 AF               [ 4]  626  		XOR  A			; % 
+      009373 77               [ 7]  627  S1:	LD   (HL),A		; % 
+      009374 CD 89 93         [17]  628  		CALL INISLT		; % 
+      009377 CD 45 91         [17]  629  		CALL mudaslt		; % 
+      00937A C3 68 92         [10]  630  		JP   TECL		; % 
+      00937D 21 03 C2         [10]  631  U:	LD   HL,#_cursslot		; * Case U:
+      009380 7E               [ 7]  632  		LD   A,(HL)		; * Go to next subslot
+      009381 18 E9            [12]  633  		JR   PUS		; * 
+      009383 21 01 C2         [10]  634  P:	    LD   HL,#_curpage		; % Case P:
+      009386 7E               [ 7]  635  		LD   A,(HL)		; % Go to next page
+      009387 18 E3            [12]  636  		JR   PUS		; % 
+      009389 21 01 C2         [10]  637  INISLT:	LD   HL,#_curpage		; * 
+      00938C 46               [ 7]  638  		LD   B,(HL)		; * 
+      00938D 21 05 C2         [10]  639  		LD   HL,#_adroffs1		; * 
+      009390 AF               [ 4]  640  		XOR  A			; * 
+      009391 B8               [ 4]  641  		CP   B			; * 
+      009392 20 03            [12]  642  		JR   NZ,INI2		; * 
+      009394 77               [ 7]  643  		LD   (HL),A		; * 
+      009395 18 17            [12]  644  		JR   BACK		; * 
+      009397 3E 01            [ 7]  645  INI2:	LD   A,#1		; * 
+      009399 B8               [ 4]  646  		CP   B			; * Routine to perform
+      00939A 20 05            [12]  647  		JR   NZ,INI3		; * some adjustments
+      00939C 3E 40            [ 7]  648  		LD   A,#0x40		; * 
+      00939E 77               [ 7]  649  		LD   (HL),A		; * 
+      00939F 18 0D            [12]  650  		JR   BACK		; * 
+      0093A1 3E 02            [ 7]  651  INI3:	LD   A,#2		; * 
+      0093A3 B8               [ 4]  652  		CP   B			; * 
+      0093A4 20 05            [12]  653  		JR   NZ,INI4		; * 
+      0093A6 3E 80            [ 7]  654  		LD   A,#0x80		; * 
+      0093A8 77               [ 7]  655  		LD   (HL),A		; * 
+      0093A9 18 03            [12]  656  		JR   BACK		; * 
+      0093AB 3E C0            [ 7]  657  INI4:	LD   A,#0xC0		; * 
+      0093AD 77               [ 7]  658  		LD   (HL),A		; * 
+      0093AE 2B               [ 6]  659  BACK:	DEC  HL			; * 
+      0093AF AF               [ 4]  660  		XOR  A			; * 
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80), page 13.
+Hexadecimal [24-Bits]
+
+
+
+      0093B0 77               [ 7]  661  		LD   (HL),A		; * 
+      0093B1 21 06 C2         [10]  662  		LD   HL,#_block		; * 
+      0093B4 77               [ 7]  663  		LD   (HL),A		; * 
+      0093B5 C9               [10]  664  		RET 			; *
+      0093B6 47               [ 4]  665  ZEROSS:	LD   B,A		; % 
+      0093B7 0E 3F            [ 7]  666  		LD   C,#0B00111111	; % 
+      0093B9 A1               [ 4]  667  		AND  C			; % 
+      0093BA 21 FF FF         [10]  668  		LD   HL,#0xFFFF		; % This routine recover
+      0093BD F3               [ 4]  669  		DI			; % the initial slots
+      0093BE D3 A8            [11]  670  		OUT  (#0xA8),A		; % configuration
+      0093C0 AF               [ 4]  671  		XOR  A			; %  
+      0093C1 77               [ 7]  672  		LD   (HL),A		; % 
+      0093C2 78               [ 4]  673  		LD   A,B		; % 
+      0093C3 D3 A8            [11]  674  		OUT  (#0xA8),A		; % 
+      0093C5 FB               [ 4]  675  		EI
+      0093C6 C9               [10]  676  		RET
+                                    677 
+      00C200                        678         .org    #0xC200
+                                    679 
+      00C200                        680 _slotconf::        
+      00C200 00                     681         .db 0
+      00C201                        682 _curpage::
+      00C201 00                     683         .db 0
+      00C202                        684 _curslot::
+      00C202 00                     685         .db 0
+      00C203                        686 _cursslot::
+      00C203 00                     687         .db 0
+      00C204                        688 _adroffs::
+      00C204 00                     689         .db 0
+      00C205                        690 _adroffs1::
+      00C205 00                     691         .db 0
+      00C206                        692 _block::
+      00C206 00                     693         .db 0
+      00C207                        694 _ramslot::
+      00C207 00                     695         .db 0
+      00C208                        696 _subslot0::
+      00C208 00                     697         .db 0
+      00C209                        698 _subslot1::
+      00C209 00                     699         .db 0
+      00C20A                        700 _subslot2::
+      00C20A 00                     701         .db 0
+      00C20B                        702 _subslot3::
+      00C20B 00                     703         .db 0
+      00C20C                        704 _ramsslot::
+      00C20C 00                     705         .db 0

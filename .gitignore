@@ -1,0 +1,18 @@
+# Build outputs
+zmxdrive/mister/
+zmxdrive/linux/
+zmxdrive/win64/
+zmxdrive/build/
+zmxdrive/*.zxm
+zmxdrive/*.zxl
+zmxdrive/*.a
+zmxdrive/*.o
+zmxdrive/*.d
+zmxdrive/baserom/out/*.rel
+zmxdrive/baserom/out/*.asm
+zmxdrive/baserom/out/*.lst
+zmxdrive/baserom/out/*.sym
+zmxdrive/baserom/out/*.rst
+dist/
+.env
+*.log

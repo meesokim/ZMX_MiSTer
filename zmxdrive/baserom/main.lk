@@ -1,0 +1,16 @@
+-mjwx
+-i main.ihx
+-b _CODE = 0x4020
+-b _DATA = 0xc000
+-k libs
+-k /usr/local/bin/../share/sdcc/lib/z80
+-k /usr/local/share/sdcc/lib/z80
+-l fusion.lib
+-l z80
+out/crt0msx.32k.4000.rel
+out/vdp_tms9918.rel
+out/pipack.rel
+out/hmmc.rel
+out/msx3.rel
+
+-e

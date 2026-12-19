@@ -1,0 +1,3 @@
+#define DRIVE_NO 0x798A
+#define CHG_DRIVE 0x7B8E
+#define TITLE_POS 0x7689

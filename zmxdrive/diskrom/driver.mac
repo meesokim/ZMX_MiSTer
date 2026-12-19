@@ -1,0 +1,620 @@
+; RPMPdrive driver section
+; (C) 2020 by meeso.kim@gmail.com
+;
+; By:	Miso Kim
+;
+; Version:		0.01
+
+INITXT: equ 006Ch
+
+; symbols which can be used from the kernel
+
+; GETSLT	get my slotid
+; DIV16		divide
+; GETWRK	get my workarea
+; SETINT	install my interrupt handler
+; PRVINT	call orginal interrupt handler
+; PROMPT	prompt for phantom drive
+; RAWFLG	verify flag
+; $SECBUF	temporary sectorbuffer
+; XFER		transfer to TPA
+; DISINT	inform interrupts are being disabled
+; ENAINT	inform interrupts are being enabled
+; PROCNM	CALL statement name
+
+; symbols which must be defined by the driver
+
+; INIHRD	initialize diskdriver hardware
+; DRIVES	how many drives are connected
+; INIENV	initialize diskdriver workarea
+; DSKIO		diskdriver sector i/o
+; DSKCHG	diskdriver diskchange status
+; GETDPB	build Drive Parameter Block
+; CHOICE	get format choice string
+; DSKFMT	format disk
+; MTOFF		stop diskmotor
+; OEMSTA	diskdriver special call statements
+
+; MYSIZE	size of diskdriver workarea
+; SECLEN	size of biggest sector supported by the diskdriver
+; DEFDPB	pointer to a default Drive Parameter Block
+
+
+; errorcodes used by DSKIO, DSKCHG and GETDPB
+;
+; 0	write protect error
+; 2	not ready error
+; 4	data (crc) error
+; 6	seek error
+; 8	record not found error
+; 10	write fault error
+; 12	other error
+
+; errorcodes used by DSKFMT
+;
+; 0	write protect error
+; 2	not ready error
+; 4	data (crc) error
+; 6	seek error
+; 8	record not found error
+; 10	write fault error
+; 12	bad parameter
+; 14	insufficient memory
+; 16	other error
+
+MSXVER:		equ     $002D
+WRTVDP:		equ     $0047
+
+MYSIZE		equ	1		; Size of environment
+SECLEN		equ	512		; Size of biggest sector
+
+PRINT:
+	ld a,(hl)
+	or a
+	ret z
+	call CHPUT
+	inc hl
+	jr PRINT 
+
+; INIHRD
+;
+; Input:	None
+; Output:	None
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+INIHRD:
+				call INITXT
+HELP:
+				ld hl,RPMPDRV_S
+				call PRINT
+				; Clobbers A, B and C
+				ld      bc,#0
+DEE:
+				bit     0,a    ; 8
+				bit     0,a    ; 8
+				bit     0,a    ; 8
+				bit     0,a    ; 8
+				bit     0,a    ; 8
+				bit     0,a    ; 8
+				and     a,255  ; 7
+				dec     bc      ; 6
+				ld      a,c     ; 4
+				or      b     ; 4
+				jp      nz,DEE   ; 10, total = 55 states/iteration		
+				ld   a,(MSXVER)
+				or   a
+				ret  z
+				call INIHRD_videomode
+				call INIHRD_palette
+				ret
+
+INIHRD_videomode:	
+	ld   a,(VIDEO_MODE)
+	or   a
+	ret  z
+	dec  a
+	jr   z,INIHRD_pal
+INIHRD_ntsc:
+	ld   bc,$0009
+	jp   WRTVDP
+INIHRD_pal:
+	ld   bc,$0209
+	jp   WRTVDP
+
+; set msx1 palette
+
+INIHRD_palette:	
+	ld   a,(MSX1PALETTE)
+	or   a
+	ret  z
+	ld   bc,$0010
+	call WRTVDP
+	ld   hl,INIHRD_palette0
+	ld   bc,$209a
+	otir
+	ret
+INIHRD_palette0:	
+	dw $000,$000,$612,$634,$227,$337,$262,$637
+	dw $271,$373,$562,$663,$512,$365,$666,$777
+
+; DRIVES
+;
+; Input: 	F	Zx set if to return physical drives
+;			Zx reset if to return at least 2 drives, if only one
+;			  physical drive it becomes a phantom drive
+; Output:	L	number of drives
+; Changed:	F,HL,IX,IY may be affected
+;
+; Remark:	DOS1 does not handle L=0 correctly
+
+DRIVES:
+                ld	l,1
+				xor a
+                ret
+
+
+
+; INIENV
+;
+; Input: 	None
+; Output:	None
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+;
+; Remark:	examples installs own interrupt handler, but this is NOT required.
+;		depends on the hardware if this is needed.
+
+
+INIENV:
+                call	GETWRK
+                xor	a
+                ld	b,5
+NextEnv:		inc	hl
+                ld	(hl),a
+                djnz	NextEnv
+                ret
+
+				; CALL	GETWRK
+				; ret
+                ; call	GETWRK
+                ; ld	(hl),1
+                ; ld	hl,INTHAND
+                ; jp	SETINT
+
+INTHAND:	
+                push	af
+                push	bc
+                push	de
+                push	hl
+                push	ix
+                push	iy
+                call	GETWRK
+                inc	(hl)
+                pop	iy
+                pop	ix
+                pop	hl
+                pop	de
+                pop	bc
+                pop	af
+                jp	PRVINT
+
+
+; -----------------------------------------------------------------------------
+; INIHRD_BASIC
+; -----------------------------------------------------------------------------
+; Input:	None
+; Output:	None
+; Changed:	No registers may be affected
+; -----------------------------------------------------------------------------
+	
+INIHRD_BASIC:
+	push hl
+	push de
+	push bc
+	push af
+	push ix
+	push iy
+	call INITXT
+	pop  iy
+	pop  ix
+	pop  af
+	pop  bc
+	pop  de
+	pop  hl
+	ret
+;
+; DSKIO
+;
+; Input: 	A	Drivenumber
+;		F	Cx reset for read
+;			Cx set for write
+; 		B	number of sectors
+; 		C	Media descriptor
+;		DE	logical sectornumber
+; 		HL	transferaddress
+; Output:	F	Cx set for error
+;			Cx reset for ok
+;		A	if error, errorcode
+;		B	if error, remaining sectors
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+DSKIO:
+	ld (DRIVE_NO), a
+DSKIO_loop:
+	push bc
+	push de
+	push hl
+	ld (SECTOR_ADDR), de
+	call DSKIO_rwsector
+	pop  hl
+	inc  h
+	inc  h
+	pop  de
+	inc  de
+	pop  bc
+	djnz DSKIO_loop
+	;; b=0, all sectors read.
+	;; a=0, no error, clear carry.
+	xor  a
+	ret
+; DISKIO_error:	
+; 	ld 	a,12
+; 	scf
+; 	ret
+DSKIO_rwsector:
+	ld bc, 0200h
+	ld de, BUFFER_ADDR
+	jr nc, DSKIO_readsector
+DSKIO_writesector:
+	ldir
+	ld a, 1
+	ld (RW_ADDR), a
+	nop
+	ret
+DSKIO_readsector:
+	ld a, 0
+	ld (RW_ADDR), a
+	nop
+	ex de, hl
+	push af
+DISKIO_repeat:	
+	ld a, d
+	cp 0x40
+	jr c, DSKIO_common
+	cp 0x80
+	jr c, DSKIO_page1
+DSKIO_common
+	nop
+	ld a,(hl)
+	nop
+	ld (de),a 
+	inc hl
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, DISKIO_repeat
+;	ldir
+	pop af
+	ret
+DSKIO_page1:
+	push bc
+	push de
+	push hl
+	push de
+	nop
+	ld a, (RAMAD1)
+	ld e, (hl)
+	nop
+	pop hl
+	call WRSLT
+	pop hl
+	pop de
+	pop bc
+	inc hl
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, DISKIO_repeat
+	pop af
+	ret
+
+
+; DSKCHG
+;
+; Input: 	A	Drivenumber
+; 		B	0
+; 		C	Media descriptor
+; 		HL	pointer to DPB
+; Output:	F	Cx set for error
+;			Cx reset for ok
+;		A	if error, errorcode
+;		B	if no error, disk change status
+;			01 disk unchanged
+;			00 unknown
+;			FF disk changed
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+; Remark:	DOS1 kernel expects the DPB updated when disk change status is unknown or changed
+;		DOS2 kernel does not care if the DPB is updated or not
+
+DSKCHG:
+	ld	(CHG_DRIVE),a 
+	or   a
+	jr   nz,DSKCHG_error
+	ld   a,(CHG_DRIVE)
+	ld   b,a
+	ret
+DSKCHG_error:
+	scf
+	ld   a,12
+	ret
+
+
+GETDPB:
+	ex	de,hl
+	inc	de
+	ld	a,b
+	sub	0F8H
+	ret	c
+	ld	l,a
+	ld	h,0
+	add	hl,hl			; *2
+	ld	c,l
+	ld	b,h
+	add	hl,hl
+	add	hl,hl
+	add	hl,hl			; *16
+	add	hl,bc			; *18
+	ld	bc,DpbTable
+	add	hl,bc
+	ld	bc,18
+	ldir
+	ret
+
+DpbTable:	
+	db	0F8h		; Media F8
+	dw	512		; 80 Tracks
+	db	0Fh		; 9 sectors
+	db	04h		; 1 side
+	db	01h		; 3.5" 360 Kb
+	db	02h
+	dw	1
+	db	2
+	db	112
+	dw	12
+	dw	355
+	db	2
+	dw	5
+
+	db   0F9h		; Media F9
+	dw   512		; 80 Tracks	
+	db   0Fh		; 9 sectors
+	db   04h		; 2 sides
+	db   01h		; 3.5" 720 Kb
+	db   02h
+	dw   1
+	db   2
+	db   112
+	dw   14
+	dw   714
+	db   3
+	dw   7
+
+	db	0FAh		; Media FA
+	dw	512		; 80 Tracks
+	db	0Fh		; 8 sectors
+	db	04h		; 1 side
+	db	01h		; 3.5" 320 Kb
+	db	02h
+	dw	1
+	db	2
+	db	112
+	dw	10
+	dw	316
+	db	1
+	dw	3
+
+	db	0FBh		; Media FB
+	dw	512		; 80 Tracks
+	db	0Fh		; 8 sectors
+	db	04h		; 2 sides
+	db	01h		; 3.5" 640 Kb
+	db	02h
+	dw	1
+	db	2
+	db	112
+	dw	12
+	dw	635
+	db	2
+	dw	5
+
+	db	0FCh		; Media FC
+	dw	512		; 40 Tracks
+	db	0Fh		; 9 sectors
+	db	04h		; 1 side
+	db	00h		; 5.25" 180 Kb
+	db	01h
+	dw	1
+	db	2
+	db	64
+	dw	9
+	dw	352
+	db	2
+	dw	5
+
+	db	0FDh		; Media FD
+	dw	512		; 40 Tracks
+	db	0Fh		; 9 sectors
+	db	04h		; 2 sides
+	db	01h		; 5.25" 360 Kb
+	db	02h
+	dw	1
+	db	2
+	db	112
+	dw	12
+	dw	355
+	db	2
+	dw	5
+
+	db	0FEh		; Media FE
+	dw	512		; 40 Tracks
+	db	0Fh		; 8 sectors
+	db	04h		; 1 side
+	db	00h		; 5.25" 160 Kb
+	db	01h
+	dw	1
+	db	2
+	db	64
+	dw	7
+	dw	314
+	db	1
+	dw	3
+
+	db	0FFh		; Media FF
+	dw	512		; 40 Tracks
+	db	0Fh		; 8 sectors
+	db	04h		; 2 sides
+	db	01h		; 5.25" 320 Kb
+	db	02h
+	dw	1
+	db	2
+	db	112
+	dw	10
+	dw	316
+	db	1
+	dw	3
+
+DEFDPB		equ	DpbTable+18-1
+
+; CHOICE
+;
+; Input: 	None
+; Output:	HL	pointer to choice string, 0 if no choice
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+CHOICE:
+                ld	hl,ChoiceStr
+                ret
+
+ChoiceStr:	db	13,10
+                db	"1 - Choice A",13,10
+                db	"2 - Choice B",13,10
+                db	13,10
+                db	0
+
+
+
+; DSKFMT
+;
+; Input: 	A	choicecode (1-9)
+;		D	drivenumber
+;		HL	begin of workarea
+;		BC	length of workarea
+; Output:	F	Cx set for error
+;			Cx reset for ok
+;		A	if error, errorcode
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+DSKFMT:
+			ld c, a
+			ld a, d
+			
+                ld	a,16
+                scf
+                ret
+
+
+
+; OEMSTATEMENT
+;
+; Input:	HL	basicpointer
+; Output:	F	Cx set if statement not recognized
+;			Cx reset if statement is recognized
+;		HL	basicpointer,	updated if recognized
+;					unchanged if not recognized
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+OEMSTA:
+    push hl
+    ld hl,OEM_COMMANDS
+
+_OEMSTA_CHECK_COMMAND:
+    ld a,(hl)
+    or a
+    jr z,_OEMSTA_UNKNOWN
+    ld de,PROCNM
+_OEMSTA_CHECK_COMMAND_LOOP:
+    ld a,(de)
+    cp (hl)
+    jr nz,_OEMSTA_SKIP_COMMAND
+    or a
+    jr z,_OEMSTA_FOUND
+    inc hl
+    inc de
+    jr _OEMSTA_CHECK_COMMAND_LOOP
+
+_OEMSTA_SKIP_COMMAND:
+    ld a,(hl)
+    inc hl
+    or a
+    jr nz,_OEMSTA_SKIP_COMMAND
+    inc hl  ;Skip routine address
+    inc hl
+    jr _OEMSTA_CHECK_COMMAND
+
+_OEMSTA_FOUND:
+    inc hl
+    ld a,(hl)
+    inc hl
+    ld h,(hl)
+    ld l,a
+    jp (hl)
+
+_OEMSTA_UNKNOWN:
+    pop hl
+	scf
+	ret
+
+OEM_COMMANDS:
+
+    if 1
+    db "MSX4EVER",0
+    dw HELP
+    db "FORMAT",0
+    dw DSKFMT
+    db 0
+    endif
+
+
+
+; MTOFF
+;
+; Input:	None
+; Output:	None
+; Changed:	AF,BC,DE,HL,IX,IY may be affected
+
+MTOFF:
+                ret
+
+; -----------------------------------------------------------------------------
+; Strings
+
+RPMPDRV_S:
+	db "ever4MSX Floppy Disk Drive BIOS v1.0",13,10
+	db "meeso.kim@gmail.com (c) 2020-2021",13,10,13,10
+RPMP_TITLE:
+	db 0
+	ds 0300h
+
+DRIVE_NO:
+	db 0
+RW_ADDR:
+	db 0
+SECTOR_ADDR:
+	dw 0
+BUFFER_ADDR: 
+	ds 0200h
+CHG_DRIVE:
+	db 0
+VIDEO_MODE:		db   0	  ; 0 = nothing, 1 = pal, 2 = ntsc.
+MSX1PALETTE:		db   0	  ; 0 = normal, 1 = force msx1 palette
