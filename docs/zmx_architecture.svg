@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 798" width="1120" height="798" role="img" aria-labelledby="title desc">
+  <title id="title">ZMX_MiSTer 시스템 아키텍처</title>
+  <desc id="desc">RPMP 기반 zmxdrive.zxm, 최소 패치 Main_MiSTer, 그리고 MSX_MiSTer FPGA 코어가 EXT_BUS SPI 브리지를 통해 ROM, ZIP, DSK, MV2를 실행하는 전체 동작 구조도</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .section-title { font-size: 13.5px; font-weight: 700; }
+      .card-hdr { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .sub-hdr { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .body-sm { font-size: 11px; font-weight: 400; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 600; }
+      .badge { font-size: 11px; font-weight: 700; }
+      .arrow-lbl { font-size: 10.5px; font-weight: 600; fill: #475569; }
+    </style>
+
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Arrowhead Markers -->
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9333ea"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#db2777"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0.75" y="0.75" width="1118.5" height="796.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title Header -->
+  <text x="560" y="38" text-anchor="middle" class="title">ZMX_MiSTer 시스템 아키텍처</text>
+  <text x="560" y="60" text-anchor="middle" class="subtitle">RPMP (Raspberry Pi Zero 실기 롬팩) 엔진을 MiSTer FPGA로 계승한 하이브리드 MSX 슬롯 브리지 &amp; MV2 스트리밍 구조</text>
+
+  <!-- Heritage Banner: RPMP -> ZMX_MiSTer -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="76" width="1048" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+  </g>
+  <rect x="48" y="84" width="446" height="28" rx="6" fill="#ffffff" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="271" y="102" text-anchor="middle" class="body" fill="#312e81">
+    <tspan font-weight="700" fill="#4338ca">과거 RPMP</tspan> : RPi Zero + 실제 MSX 슬롯 (.rom / .zip / .dsk)
+  </text>
+
+  <line x1="504" y1="98" x2="574" y2="98" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <text x="538" y="91" text-anchor="middle" class="badge" fill="#4338ca">이식 · 확장</text>
+
+  <rect x="586" y="84" width="486" height="28" rx="6" fill="#ffffff" stroke="#818cf8" stroke-width="1"/>
+  <text x="829" y="102" text-anchor="middle" class="body" fill="#312e81">
+    <tspan font-weight="700" fill="#4338ca">ZMX_MiSTer</tspan> : MiSTer HPS + MSX FPGA 코어 (+ MV2 플레이어 · 한글 OSD)
+  </text>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 1: STORAGE (SD Card / USB Drive)                              -->
+  <!-- =================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="134" width="1048" height="84" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  </g>
+  <rect x="52" y="148" width="84" height="20" rx="10" fill="#f59e0b"/>
+  <text x="94" y="162" text-anchor="middle" class="badge" fill="#ffffff">STORAGE</text>
+  <text x="52" y="187" class="section-title" fill="#92400e">SD 카드 / USB 드라이브</text>
+  <text x="52" y="205" class="body-sm" fill="#b45309">변환 없이 원본 파일 그대로 실행</text>
+
+  <!-- Storage Item 1: ROM / ZIP -->
+  <rect x="304" y="148" width="244" height="56" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="426" y="170" text-anchor="middle" class="sub-hdr" fill="#92400e">.rom  /  .zip</text>
+  <text x="426" y="190" text-anchor="middle" class="body-sm">MSX 게임 롬팩 &amp; 압축 롬 파일</text>
+
+  <!-- Storage Item 2: DSK -->
+  <rect x="564" y="148" width="244" height="56" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="686" y="170" text-anchor="middle" class="sub-hdr" fill="#92400e">.dsk</text>
+  <text x="686" y="190" text-anchor="middle" class="body-sm">플로피 디스크 이미지 (가상 드라이브)</text>
+
+  <!-- Storage Item 3: MV2 -->
+  <rect x="824" y="148" width="244" height="56" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="946" y="170" text-anchor="middle" class="sub-hdr" fill="#92400e">.mv2</text>
+  <text x="946" y="190" text-anchor="middle" class="body-sm">MSX MV2 동영상 &amp; 스테레오 오디오</text>
+
+  <!-- Connector: Storage -> HPS -->
+  <line x1="798" y1="218" x2="798" y2="246" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="810" y="236" class="arrow-lbl" fill="#b45309">원본 파일 직접 읽기 (SD / USB 마운트)</text>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 2: HPS / ARM Cortex-A9 Linux                                  -->
+  <!-- =================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="250" width="1048" height="186" rx="12" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+  <rect x="52" y="262" width="106" height="20" rx="10" fill="#0284c7"/>
+  <text x="105" y="276" text-anchor="middle" class="badge" fill="#ffffff">HPS · ARM Linux</text>
+  <text x="168" y="277" class="section-title" fill="#0c4a6e">Cyclone V ARM Cortex-A9 소프트웨어 레이어</text>
+
+  <!-- Left Card: Main_MiSTer -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="290" width="424" height="132" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <path d="M 52 299 Q 52 290 61 290 L 467 290 Q 476 290 476 299 L 476 318 L 52 318 Z" fill="#0284c7"/>
+  </g>
+  <text x="66" y="309" class="card-hdr">Main_MiSTer  (/media/fat/MiSTer)</text>
+  <text x="464" y="309" text-anchor="end" class="badge" fill="#bae6fd">업스트림 최소 패치</text>
+
+  <text x="68" y="340" class="body">• <tspan font-weight="600" fill="#0f172a">최소 수정 원칙</tspan>: 기존 MiSTer 기능 유지 &amp; 업그레이드 용이</text>
+  <text x="68" y="362" class="body">• <tspan font-weight="600" fill="#0f172a">한글 폰트 &amp; 한글 OSD</tspan>: 국내 레트로 환경에 맞춘 자연스러운 한글화</text>
+  <text x="68" y="384" class="body">• <tspan font-weight="600" fill="#0f172a">zmx_service</tspan> <tspan class="mono" fill="#0369a1">(support/msx/zmx_service.cpp)</tspan></text>
+  <text x="80" y="404" class="body-sm">└─ zmxdrive.zxm 동적 로드(dlopen) · SPI 폴링 &amp; 콜백 중계</text>
+
+  <!-- Bidirectional Connector: Main_MiSTer <-> zmxdrive.zxm -->
+  <line x1="482" y1="358" x2="528" y2="358" stroke="#0284c7" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <text x="505" y="345" text-anchor="middle" class="arrow-lbl">dlopen</text>
+  <text x="505" y="375" text-anchor="middle" class="arrow-lbl">C API</text>
+
+  <!-- Right Card: zmxdrive.zxm -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="290" width="534" height="132" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+    <path d="M 534 299 Q 534 290 543 290 L 1059 290 Q 1068 290 1068 299 L 1068 318 L 534 318 Z" fill="#0d9488"/>
+  </g>
+  <text x="548" y="309" class="card-hdr">zmxdrive.zxm  (/media/fat/zmxdrive.zxm)</text>
+  <text x="1056" y="309" text-anchor="end" class="badge" fill="#ccfbf1">RPMP 계승 플러그인</text>
+
+  <!-- zmxdrive Sub-card 1: Base ROM -->
+  <rect x="546" y="328" width="162" height="82" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="627" y="347" text-anchor="middle" class="sub-hdr" fill="#115e59">baserom16.b</text>
+  <text x="627" y="366" text-anchor="middle" class="body-sm">Z80 Base ROM</text>
+  <text x="627" y="383" text-anchor="middle" class="body-sm">MSX 화면 런처 UI</text>
+  <text x="627" y="400" text-anchor="middle" class="body-sm">SD · USB 파일 탐색</text>
+
+  <!-- zmxdrive Sub-card 2: ROM / ZIP / DSK -->
+  <rect x="720" y="328" width="168" height="82" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="804" y="347" text-anchor="middle" class="sub-hdr" fill="#115e59">ROM · ZIP · DSK</text>
+  <text x="804" y="366" text-anchor="middle" class="body-sm">압축 해제 &amp; 매퍼 판별</text>
+  <text x="804" y="383" text-anchor="middle" class="body-sm">가상 슬롯 · FDD 에뮬</text>
+  <text x="804" y="400" text-anchor="middle" class="body-sm">msxread / msxwrite</text>
+
+  <!-- zmxdrive Sub-card 3: MV2 Streamer -->
+  <rect x="900" y="328" width="156" height="82" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="978" y="347" text-anchor="middle" class="sub-hdr" fill="#115e59">MV2 스트리머</text>
+  <text x="978" y="366" text-anchor="middle" class="body-sm">VRAM 프레임 디코딩</text>
+  <text x="978" y="383" text-anchor="middle" class="body-sm">16-bit 스테레오 PCM</text>
+  <text x="978" y="400" text-anchor="middle" class="body-sm">실시간 버퍼 동기화</text>
+
+  <!-- =================================================================== -->
+  <!-- BRIDGE BAND: MiSTer EXT_BUS (SPI)                                   -->
+  <!-- =================================================================== -->
+  <!-- Upper arrows: HPS <-> EXT_BUS -->
+  <line x1="214" y1="438" x2="214" y2="458" stroke="#9333ea" stroke-width="2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+  <line x1="560" y1="438" x2="560" y2="458" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="906" y1="438" x2="906" y2="458" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="36" y="460" width="1048" height="62" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  </g>
+
+  <!-- Lane 1: Launcher / DSK -->
+  <rect x="50" y="469" width="328" height="44" rx="7" fill="#ffffff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="214" y="487" text-anchor="middle" class="sub-hdr" fill="#7e22ce">① 런처 · DSK 실시간 브리지</text>
+  <text x="214" y="504" text-anchor="middle" class="mono" fill="#6b21a8">EXT_BUS SPI: POLL · ADDR · RESP</text>
+
+  <!-- Lane 2: Fast ROM Handoff -->
+  <rect x="396" y="469" width="328" height="44" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="560" y="487" text-anchor="middle" class="sub-hdr" fill="#1d4ed8">② 게임 롬 고속 핸드오프</text>
+  <text x="560" y="504" text-anchor="middle" class="mono" fill="#1e40af">ROM_START · DATA · END (SDRAM 직송)</text>
+
+  <!-- Lane 3: MV2 Streaming -->
+  <rect x="742" y="469" width="328" height="44" rx="7" fill="#ffffff" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="906" y="487" text-anchor="middle" class="sub-hdr" fill="#be185d">③ MV2 영상 · 오디오 스트리밍</text>
+  <text x="906" y="504" text-anchor="middle" class="mono" fill="#9d174d">MV2_FRAME · AUDIO · SWAP (DMA·PCM)</text>
+
+  <!-- Lower arrows: EXT_BUS <-> FPGA -->
+  <line x1="214" y1="524" x2="214" y2="544" stroke="#9333ea" stroke-width="2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+  <line x1="560" y1="524" x2="560" y2="544" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="906" y1="524" x2="906" y2="544" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)"/>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 3: FPGA Fabric (MSX_MiSTer)                                   -->
+  <!-- =================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="546" width="1048" height="178" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  </g>
+  <rect x="52" y="558" width="114" height="20" rx="10" fill="#059669"/>
+  <text x="109" y="572" text-anchor="middle" class="badge" fill="#ffffff">FPGA · Cyclone V</text>
+  <text x="176" y="573" class="section-title" fill="#064e3b">MSX_MiSTer 코어 하드웨어 로직 (_Computer/MSX_*.rbf)</text>
+
+  <!-- Left Card: zmx_bridge -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="586" width="454" height="124" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 52 595 Q 52 586 61 586 L 497 586 Q 506 586 506 595 L 506 613 L 52 613 Z" fill="#059669"/>
+  </g>
+  <text x="66" y="604" class="card-hdr">zmx_bridge  (rtl/peripheral/zmx_bridge.sv)</text>
+
+  <text x="68" y="633" class="body">• <tspan font-weight="600" fill="#0f172a">가상 슬롯(Slot 1/2) FSM</tspan> &amp; CPU WAIT_n 제어 (Page 1·2 게이팅)</text>
+  <text x="68" y="654" class="body">• <tspan font-weight="600" fill="#0f172a">8192-word 고속 FIFO</tspan> &amp; SDRAM 카트리지 영역 스트리밍 로더</text>
+  <text x="68" y="675" class="body">• <tspan font-weight="600" fill="#0f172a">MV2 VRAM DMA 버퍼</tspan> &amp; 16-bit 스테레오 오디오 (audio_l/r)</text>
+  <text x="68" y="696" class="body">• 롬 전송 완료 시 클린 리셋 → SPI 해제 &amp; 하드웨어 매퍼 전환</text>
+
+  <!-- Connector: zmx_bridge <-> emsx_top -->
+  <line x1="512" y1="648" x2="568" y2="648" stroke="#059669" stroke-width="2" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)"/>
+  <text x="540" y="634" text-anchor="middle" class="arrow-lbl" fill="#047857">Slot Bus</text>
+  <text x="540" y="665" text-anchor="middle" class="arrow-lbl" fill="#047857">DMA · BUS</text>
+
+  <!-- Right Card: emsx_top -->
+  <g filter="url(#shadow)">
+    <rect x="574" y="586" width="494" height="124" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 574 595 Q 574 586 583 586 L 1059 586 Q 1068 586 1068 595 L 1068 613 L 574 613 Z" fill="#047857"/>
+  </g>
+  <text x="588" y="604" class="card-hdr">emsx_top  (MSX 본체 RTL — 실기 100% 하드웨어 실행)</text>
+
+  <!-- emsx_top Sub-card 1: CPU & Hardware Mapper -->
+  <rect x="586" y="622" width="230" height="76" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="701" y="641" text-anchor="middle" class="sub-hdr" fill="#065f46">CPU &amp; 하드웨어 매퍼</text>
+  <text x="701" y="658" text-anchor="middle" class="body-sm">Z80 / R800 CPU (0 WAIT 실행)</text>
+  <text x="701" y="674" text-anchor="middle" class="body-sm">megaram.vhd (SDRAM 카트리지)</text>
+  <text x="701" y="690" text-anchor="middle" class="body-sm">SCC · ASCII8/16 · Konami4 · Plain</text>
+
+  <!-- emsx_top Sub-card 2: Video & Sound -->
+  <rect x="826" y="622" width="230" height="76" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="941" y="641" text-anchor="middle" class="sub-hdr" fill="#065f46">비디오 &amp; 사운드 엔진</text>
+  <text x="941" y="658" text-anchor="middle" class="body-sm">V9958 VDP (+ MV2 프레임 버퍼)</text>
+  <text x="941" y="674" text-anchor="middle" class="body-sm">PSG · SCC · OPLL 하드웨어 음원</text>
+  <text x="941" y="690" text-anchor="middle" class="body-sm">MV2 16-bit 스테레오 믹싱</text>
+
+  <!-- =================================================================== -->
+  <!-- OUTPUT BAR                                                          -->
+  <!-- =================================================================== -->
+  <line x1="821" y1="724" x2="821" y2="740" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="190" y="744" width="740" height="38" rx="19" fill="#1e293b"/>
+  </g>
+  <text x="560" y="768" text-anchor="middle" font-size="13" font-weight="600" fill="#f8fafc">
+    HDMI / Analog RGB 영상 · 오디오 출력  —  실기처럼 즐기는 MSX 게임 · 디스크 · MV2 플레이어
+  </text>
+</svg>
