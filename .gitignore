@@ -13,6 +13,6 @@ zmxdrive/baserom/out/*.asm
 zmxdrive/baserom/out/*.lst
 zmxdrive/baserom/out/*.sym
 zmxdrive/baserom/out/*.rst
-dist/
+dist/win_pkg/
 .env
 *.log

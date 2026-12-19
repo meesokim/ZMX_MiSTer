@@ -52,7 +52,7 @@ ZMX 기능을 연동하기 위해 MiSTer의 메인 런처인 `Main_MiSTer`를 �
 | `MSX_MiSTer/` | MSX FPGA 코어 (`zmx_bridge`, 하드웨어 매퍼 핸드오프, MV2 VRAM/오디오 버퍼) | Git Submodule |
 | `zmxdrive/` | `zmxdrive.zxm` 플러그인 소스 (RPMP 기반 ROM/ZIP/DSK/MV2 로더 및 `baserom16.b`) | 본 저장소 포함 |
 | `docs/` | 시스템 아키텍처 다이어그램 (`zmx_architecture.svg`) | 본 저장소 포함 |
-| `windows/` | Windows용 SD 카드 설치 스크립트 (`install.bat`, `README_WINDOWS.txt`) | 본 저장소 포함 |
+| `windows/` | Windows용 설치 스크립트 (`install.bat`, `ssh_install.bat`, `README_WINDOWS.txt`) | 본 저장소 포함 |
 | `Makefile` | 통합 빌드(`main`, `zmxdrive`, `fpga`, `dist`, `win-zip`, `deploy`) | 본 저장소 포함 |
 | `deploy.sh` | 타겟 MiSTer 기기로 SSH/SCP 자동 배포 스크립트 | 본 저장소 포함 |
 
@@ -142,19 +142,30 @@ echo 'MISTER_PASS="your_password"' > .env
 
 네트워크 배포(`deploy.sh`) 대신 **MiSTer SD 카드를 Windows PC에 직접 꽂아서(마운트해서)** 설치하려면 `ZMX_MiSTer_Windows.zip` (`make win-zip`으로 생성)을 사용하면 편리합니다.
 
-### (1) Windows에서 SD 카드 드라이브 확인하기
+### (1) Windows 설치 패키지 다운로드
+- **다운로드 페이지**: https://meesokim.github.io/ZMX_MiSTer/
+- **직접 다운로드 (`ZMX_MiSTer_Windows.zip`)**: https://meesokim.github.io/ZMX_MiSTer/ZMX_MiSTer_Windows.zip
+
+### (2) Windows에서 SD 카드 드라이브 확인하기
 MiSTer SD 카드를 Windows 리더기에 연결하면 다음과 같이 보입니다:
 - MiSTer SD 카드는 Linux 파티션과 데이터 파티션(FAT32/exFAT)으로 나뉘어 있으며, **Windows 탐색기에는 데이터 파티션 드라이브(예: `E:\`)만 표시**됩니다. (포맷하라는 창이 뜨는 숨겨진 파티션이 있더라도 절대 포맷하지 말고 취소하세요.)
 - 정상적인 MiSTer 데이터 드라이브 루트(`E:\`)에는 `MiSTer`, `menu.rbf`, `_Computer` 폴더 등이 들어 있습니다.
 
-### (2) 방법 A: `install.bat`로 자동 설치 (권장)
+### (2) 방법 A: `install.bat`로 SD 카드 자동 설치 (권장)
 1. `ZMX_MiSTer_Windows.zip`의 압축을 임의의 폴더에 **모두 풉니다**. (ZIP 파일 안에서 바로 실행하면 동작하지 않습니다.)
 2. 폴더 안의 **`install.bat`** 을 더블 클릭해 실행합니다.
 3. 자동으로 검색된 MiSTer SD 카드 드라이브 문자를 확인한 뒤, 대상 드라이브 문자(예: `E`)를 입력하고 Enter를 누릅니다.
    - 기존 `E:\MiSTer` 파일은 `E:\MiSTer.bak` 으로 자동 백업됩니다.
    - `MiSTer`, `zmxdrive.zxm`, `_Computer\MSX_*.rbf` 파일이 지정된 위치에 자동 복사됩니다.
 
-### (3) 방법 B: Windows 탐색기에서 수동 복사
+### (2-2) 방법 B: `ssh_install.bat`로 네트워크(SSH/SCP) 설치
+SD 카드를 MiSTer에서 빼지 않고 Windows에서 네트워크로 바로 설치하려면 **`ssh_install.bat`** 을 실행하세요. (Windows 10/11 기본 내장 `ssh`/`scp` 사용)
+1. 압축을 푼 폴더에서 **`ssh_install.bat`** 을 더블 클릭합니다.
+2. **MiSTer 런처 화면에서 확인한 IP 주소**와 사용자명(기본값: `root`)을 입력합니다.
+3. 비밀번호 입력 요청이 나오면 **`1`** 을 입력하세요. (파일 전송 단계마다 비밀번호를 다시 물을 수 있습니다.)
+4. 실행 중인 `MiSTer` 프로세스 종료 → `/media/fat/` 경로로 파일 복사 → 자동 재부팅까지 한 번에 진행됩니다.
+
+### (3) 방법 C: Windows 탐색기에서 수동 복사
 직접 복사하려면 압축을 푼 `sd_root\` 폴더 안의 파일들을 MiSTer SD 카드 드라이브(예: `E:\`)에 아래 경로대로 복사(덮어쓰기)하세요:
 
 | 패키지 내 파일 (`sd_root\`) | 복사할 SD 카드 경로 (예: `E:\` 기준) | 설명 |

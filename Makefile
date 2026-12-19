@@ -77,6 +77,7 @@ win-zip:
 		fi; \
 	fi
 	@cp -f windows/install.bat dist/win_pkg/install.bat
+	@cp -f windows/ssh_install.bat dist/win_pkg/ssh_install.bat
 	@cp -f windows/README_WINDOWS.txt dist/win_pkg/README_WINDOWS.txt
 	@rm -f dist/ZMX_MiSTer_Windows.zip
 	@cd dist/win_pkg && zip -r ../ZMX_MiSTer_Windows.zip .
