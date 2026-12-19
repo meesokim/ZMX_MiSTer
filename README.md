@@ -52,7 +52,8 @@ ZMX 기능을 연동하기 위해 MiSTer의 메인 런처인 `Main_MiSTer`를 �
 | `MSX_MiSTer/` | MSX FPGA 코어 (`zmx_bridge`, 하드웨어 매퍼 핸드오프, MV2 VRAM/오디오 버퍼) | Git Submodule |
 | `zmxdrive/` | `zmxdrive.zxm` 플러그인 소스 (RPMP 기반 ROM/ZIP/DSK/MV2 로더 및 `baserom16.b`) | 본 저장소 포함 |
 | `docs/` | 시스템 아키텍처 다이어그램 (`zmx_architecture.svg`) | 본 저장소 포함 |
-| `Makefile` | 통합 빌드(`main`, `zmxdrive`, `fpga`, `dist`, `deploy`) | 본 저장소 포함 |
+| `windows/` | Windows용 SD 카드 설치 스크립트 (`install.bat`, `README_WINDOWS.txt`) | 본 저장소 포함 |
+| `Makefile` | 통합 빌드(`main`, `zmxdrive`, `fpga`, `dist`, `win-zip`, `deploy`) | 본 저장소 포함 |
 | `deploy.sh` | 타겟 MiSTer 기기로 SSH/SCP 자동 배포 스크립트 | 본 저장소 포함 |
 
 ---
@@ -106,10 +107,11 @@ make zmxdrive   # zmxdrive/zmxdrive.zxm 빌드 (병렬 빌드 금지 규칙 자�
 make fpga       # MSX_MiSTer/output_files/MSX.rbf 생성
 ```
 
-### (3) 배포용 패키지 디렉토리(`dist/`) 생성
+### (3) 배포용 패키지 디렉토리(`dist/`) 및 Windows 설치 ZIP 생성
 
 ```bash
-make dist
+make dist       # dist/ 디렉토리 생성
+make win-zip    # dist/ZMX_MiSTer_Windows.zip 생성 (install.bat 포함)
 ```
 
 ---
@@ -136,7 +138,43 @@ echo 'MISTER_PASS="your_password"' > .env
 
 ---
 
-## 5. 서브모듈 최신화 / 협업 워크플로우
+## 5. Windows에서 MiSTer SD 카드 마운트 후 설치 가이드
+
+네트워크 배포(`deploy.sh`) 대신 **MiSTer SD 카드를 Windows PC에 직접 꽂아서(마운트해서)** 설치하려면 `ZMX_MiSTer_Windows.zip` (`make win-zip`으로 생성)을 사용하면 편리합니다.
+
+### (1) Windows에서 SD 카드 드라이브 확인하기
+MiSTer SD 카드를 Windows 리더기에 연결하면 다음과 같이 보입니다:
+- MiSTer SD 카드는 Linux 파티션과 데이터 파티션(FAT32/exFAT)으로 나뉘어 있으며, **Windows 탐색기에는 데이터 파티션 드라이브(예: `E:\`)만 표시**됩니다. (포맷하라는 창이 뜨는 숨겨진 파티션이 있더라도 절대 포맷하지 말고 취소하세요.)
+- 정상적인 MiSTer 데이터 드라이브 루트(`E:\`)에는 `MiSTer`, `menu.rbf`, `_Computer` 폴더 등이 들어 있습니다.
+
+### (2) 방법 A: `install.bat`로 자동 설치 (권장)
+1. `ZMX_MiSTer_Windows.zip`의 압축을 임의의 폴더에 **모두 풉니다**. (ZIP 파일 안에서 바로 실행하면 동작하지 않습니다.)
+2. 폴더 안의 **`install.bat`** 을 더블 클릭해 실행합니다.
+3. 자동으로 검색된 MiSTer SD 카드 드라이브 문자를 확인한 뒤, 대상 드라이브 문자(예: `E`)를 입력하고 Enter를 누릅니다.
+   - 기존 `E:\MiSTer` 파일은 `E:\MiSTer.bak` 으로 자동 백업됩니다.
+   - `MiSTer`, `zmxdrive.zxm`, `_Computer\MSX_*.rbf` 파일이 지정된 위치에 자동 복사됩니다.
+
+### (3) 방법 B: Windows 탐색기에서 수동 복사
+직접 복사하려면 압축을 푼 `sd_root\` 폴더 안의 파일들을 MiSTer SD 카드 드라이브(예: `E:\`)에 아래 경로대로 복사(덮어쓰기)하세요:
+
+| 패키지 내 파일 (`sd_root\`) | 복사할 SD 카드 경로 (예: `E:\` 기준) | 설명 |
+| --- | --- | --- |
+| `sd_root\MiSTer` | `E:\MiSTer` | 한글 OSD 및 `zmx_service`가 포함된 메인 바이너리 (기존 파일 백업 권장) |
+| `sd_root\zmxdrive.zxm` | `E:\zmxdrive.zxm` | ZMX Drive 플러그인 (SD/USB ROM·DSK·MV2 로더) |
+| `sd_root\_Computer\MSX_*.rbf` | `E:\_Computer\MSX_*.rbf` | ZMX Bridge가 포함된 MSX FPGA 코어 |
+
+> [!TIP]
+> 기존에 `_Computer` 폴더 안에 예전 버전의 `MSX_YYYYMMDD.rbf`가 있다면 충돌이나 혼동을 피하기 위해 삭제하거나 다른 백업 폴더로 옮겨 두는 것을 권장합니다.
+
+### (4) 설치 완료 및 실행 확인
+1. Windows 작업 표시줄의 **하드웨어 안전하게 제거**를 눌러 SD 카드를 분리합니다.
+2. SD 카드를 MiSTer 기기에 장착하고 전원을 켭니다.
+3. 부팅 후 OSD가 한글 폰트로 표시되는지 확인하고, `Computer` → `MSX` 코어를 실행하면 ZMX Drive 런처가 동작합니다.
+4. MSX 게임(`.rom`, `.zip`), 디스크(`.dsk`), 영상(`.mv2`) 파일은 SD 카드나 USB 드라이브에 원하는 폴더를 만들어 넣어 두면 바로 실행할 수 있습니다.
+
+---
+
+## 6. 서브모듈 최신화 / 협업 워크플로우
 
 `Main_MiSTer` 또는 `MSX_MiSTer` 서브모듈에서 작업 후 커밋/푸시한 뒤, 루트 `ZMX_MiSTer`에서도 서브모듈 커밋 포인터를 업데이트하여 푸시하세요:
 
